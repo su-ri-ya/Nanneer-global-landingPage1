@@ -2,10 +2,11 @@
 export const SITE = {
   name: "Nanneer Consultancy",
   url: "https://nanneerconsultancy.com",
-  phoneDisplay: "+91 98400 23456",
-  phoneHref: "tel:+919840023456",
-  whatsappNumber: "919840023456",
-  email: "contact@nanneer.com",
+  // TODO: placeholder contact details. Replace all four before going live.
+  phoneDisplay: "+91 00000 00000",
+  phoneHref: "tel:+910000000000",
+  whatsappNumber: "910000000000",
+  email: "contact@example.com",
   city: "Chennai",
 } as const
 
