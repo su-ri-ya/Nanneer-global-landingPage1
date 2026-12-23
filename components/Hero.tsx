@@ -32,7 +32,7 @@ export function Hero({ onOpenReportModal }: HeroProps) {
   return (
     <section
       id="why-nanneer"
-      className="relative w-full overflow-hidden bg-white pt-28 sm:pt-36 roomy:flex roomy:min-h-screen roomy:flex-col roomy:justify-center roomy:pt-24 roomy:pb-8"
+      className="relative w-full overflow-clip bg-white pt-28 sm:pt-36 roomy:flex roomy:min-h-screen roomy:flex-col roomy:justify-center roomy:pt-24 roomy:pb-8"
     >
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div

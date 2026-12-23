@@ -5,7 +5,7 @@ import { FAQS } from "@/lib/faq"
 
 export function Faq() {
   return (
-    <section id="faq" className="relative w-full overflow-hidden bg-white pb-8 pt-20 sm:pt-24">
+    <section id="faq" className="relative w-full overflow-clip bg-white pb-8 pt-20 sm:pt-24">
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto w-full max-w-4xl px-5 sm:px-8">
         <div className="text-center">

@@ -67,7 +67,7 @@ export function FlowJourney() {
   return (
     <section
       id="our-approach"
-      className="relative w-full overflow-hidden bg-white py-24 sm:py-28 lg:py-32 roomy:flex roomy:h-screen roomy:min-h-[720px] roomy:flex-col roomy:pb-16 roomy:pt-24"
+      className="relative w-full overflow-clip bg-white py-24 sm:py-28 lg:py-32 roomy:flex roomy:h-screen roomy:min-h-[720px] roomy:flex-col roomy:pb-16 roomy:pt-24"
     >
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-40 top-24 h-[420px] w-[420px] rounded-full bg-sky-100/70 blur-[120px]" aria-hidden="true" />

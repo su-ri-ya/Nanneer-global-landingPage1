@@ -89,7 +89,7 @@ export function ContactForm() {
   return (
     <section
       id="contact"
-      className="relative w-full overflow-hidden bg-white pb-20 pt-24 sm:pb-24 roomy:flex roomy:min-h-screen roomy:flex-col roomy:justify-center roomy:pb-12 roomy:pt-24"
+      className="relative w-full overflow-clip bg-white pb-20 pt-24 sm:pb-24 roomy:flex roomy:min-h-screen roomy:flex-col roomy:justify-center roomy:pb-12 roomy:pt-24"
     >
       <div className="network-grid pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
       <div
