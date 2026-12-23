@@ -12,7 +12,7 @@ interface HeroProps {
 }
 
 const container = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: { staggerChildren: 0.1, delayChildren: 0.05 },
@@ -20,7 +20,7 @@ const container = {
 }
 
 const item = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 1, y: 22 },
   visible: {
     opacity: 1,
     y: 0,
@@ -32,7 +32,7 @@ export function Hero({ onOpenReportModal }: HeroProps) {
   return (
     <section
       id="why-nanneer"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-white pt-28 sm:pt-36 roomy:flex roomy:h-screen roomy:flex-col roomy:justify-center roomy:pt-24 roomy:pb-8"
+      className="relative w-full overflow-hidden bg-white pt-28 sm:pt-36 roomy:flex roomy:min-h-screen roomy:flex-col roomy:justify-center roomy:pt-24 roomy:pb-8"
     >
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
@@ -61,7 +61,7 @@ export function Hero({ onOpenReportModal }: HeroProps) {
 
           <motion.h1
             variants={item}
-            className="mt-7 font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.05em] text-navy-900 text-balance"
+            className="mt-7 font-display text-[clamp(2.4rem,6vw,5rem)] lg:text-[clamp(2.5rem,4vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.05em] text-navy-900 text-balance"
           >
             <span className="block">Your STP Is Running.</span>
             <span className="block bg-gradient-to-r from-sky-700 to-cyan-600 bg-clip-text text-transparent">

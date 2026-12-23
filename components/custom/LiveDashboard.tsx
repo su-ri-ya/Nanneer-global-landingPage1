@@ -29,7 +29,7 @@ export function LiveDashboard() {
               <span className="font-display text-lg font-bold leading-none tracking-tight text-navy-900 tabular roomy:text-[15px]">
                 {item.value}
               </span>
-              <span className="mono-label truncate text-[8px] font-bold text-slate-600 roomy:text-[7px]">
+              <span className="text-[11px] font-semibold leading-snug text-slate-600">
                 {item.label}
               </span>
             </div>

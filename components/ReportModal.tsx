@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   X,
@@ -15,6 +15,9 @@ import {
   Loader2,
 } from "lucide-react"
 
+import { SITE, whatsappLink } from "@/lib/site"
+import { useDialogFocus } from "@/lib/useDialogFocus"
+
 interface ReportModalProps {
   isOpen: boolean
   onClose: () => void
@@ -26,6 +29,9 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [website, setWebsite] = useState("")
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(isOpen, dialogRef)
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,7 +43,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown)
-      document.body.style.overflow = "unset"
+      document.body.style.overflow = ""
     }
   }, [isOpen, onClose])
 
@@ -58,6 +64,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
           type: "report",
           name,
           email,
+          website,
         }),
       })
 
@@ -68,8 +75,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
         setSubmitError(data.error || "Failed to submit request. Please try again.")
       }
     } catch {
-      // Fallback so user UI never breaks
-      setIsSubmitted(true)
+      setSubmitError(`We could not send your request. Please try again or call ${SITE.phoneDisplay}.`)
     } finally {
       setIsSubmitting(false)
     }
@@ -87,7 +93,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -100,11 +106,16 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
 
           {/* Modal Container */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="report-modal-title"
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative z-10 my-auto flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-tile border border-navy-900/10 bg-white text-slate-800 shadow-float"
+            className="relative z-10 my-auto flex max-h-[92dvh] w-full max-w-lg flex-col outline-none overflow-hidden rounded-tile border border-navy-900/10 bg-white text-slate-800 shadow-float"
           >
             {/* Header: Executive Deep Navy */}
             <div className="relative flex shrink-0 items-start justify-between border-b border-navy-900/10 bg-ice-50 p-4 text-navy-900 sm:p-6">
@@ -114,14 +125,14 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 border border-sky-200 text-sky-700 uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 border border-sky-200 text-sky-700 uppercase tracking-wider">
                       <Lock className="w-2.5 h-2.5" />
                       Confidential Sample
                     </span>
                   </div>
-                  <h3 className="font-display text-base sm:text-xl font-bold text-navy-900 tracking-tight leading-snug">
+                  <h2 id="report-modal-title" className="font-display text-base sm:text-xl font-bold text-navy-900 tracking-tight leading-snug">
                     Request Sample Performance Report
-                  </h3>
+                  </h2>
                 </div>
               </div>
 
@@ -129,7 +140,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-ice-100 transition shrink-0 ml-2 cursor-pointer"
+                className="p-2.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-ice-100 transition shrink-0 ml-2 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -149,12 +160,12 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                     <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
                       <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
                     </div>
-                    <h4 className="font-display text-xl sm:text-2xl font-black text-[#0B2545]">
+                    <h3 className="font-display text-xl sm:text-2xl font-black text-[#0B2545]">
                       Report Request Received!
-                    </h4>
+                    </h3>
                     <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
                       Thank you{name ? `, ${name}` : ""}. We have received your request.
-                      The sample performance report will be dispatched to{" "}
+                      The sample performance report will be sent to{" "}
                       <span className="font-mono font-bold text-sky-700">{email}</span>.
                     </p>
 
@@ -164,19 +175,19 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                         Verification Notice:
                       </div>
                       <p>
-                        To protect proprietary operational benchmarks, our team verifies incoming requests. Legitimate commercial facility requests are cleared within 1–2 hours.
+                        To protect proprietary operational benchmarks, our team verifies incoming requests. We will be in touch once your request is reviewed.
                       </p>
                     </div>
 
                     <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
                       <a
-                        href="https://wa.me/919840023456?text=Hello%20Nanneer%20Global,%20I%20just%20requested%20the%20sample%20STP%20report%20from%20my%20work%20email"
+                        href={whatsappLink("Hello Nanneer Consultancy, I just requested the sample STP report from my work email")}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold transition flex items-center justify-center gap-1.5"
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-emerald-600 fill-current" />
-                        <span>Instant WhatsApp Follow-up</span>
+                        <span>Follow up on WhatsApp</span>
                       </a>
                       <button
                         type="button"
@@ -197,11 +208,11 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                   >
                     {/* 1. Work Email (Required) */}
                     <div className="space-y-1">
-                      <label className="block text-xs font-bold text-[#0B2545] flex items-center justify-between">
+                      <label htmlFor="report-email" className="text-xs font-bold text-[#0B2545] flex items-center justify-between">
                         <span>
                           Work Email Address <span className="text-sky-600">*</span>
                         </span>
-                        <span className="font-mono font-normal text-[10px] text-slate-400">
+                        <span className="font-mono font-normal text-[11px] text-slate-500">
                           Report will be sent here
                         </span>
                       </label>
@@ -210,19 +221,22 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                           <Mail className="w-4 h-4" />
                         </div>
                         <input
+                          id="report-email"
                           type="email"
+                          autoComplete="email"
+                          maxLength={200}
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="facility.head@techpark.com"
-                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-[#0B2545] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition font-mono shadow-2xs"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-[#0B2545] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition font-mono shadow-2xs"
                         />
                       </div>
                     </div>
 
                     {/* 2. Full Name (Required, Full Width) */}
                     <div className="space-y-1">
-                      <label className="block text-xs font-bold text-[#0B2545]">
+                      <label htmlFor="report-name" className="block text-xs font-bold text-[#0B2545]">
                         Your Name <span className="text-sky-600">*</span>
                       </label>
                       <div className="relative">
@@ -230,15 +244,30 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                           <User className="w-4 h-4" />
                         </div>
                         <input
+                          id="report-name"
                           type="text"
+                          autoComplete="name"
+                          maxLength={120}
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g. Rajesh Kumar"
-                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-[#0B2545] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition shadow-2xs"
+                          className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-sm text-[#0B2545] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 focus:bg-white transition shadow-2xs"
                         />
                       </div>
                     </div>
+
+                    {/* Honeypot: hidden from people, filled in by bots */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                    />
 
                     {/* Submit CTA Button */}
                     <div className="pt-2">
@@ -261,7 +290,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                       </button>
 
                       {submitError && (
-                        <p className="text-xs text-rose-500 text-center mt-2 font-medium">
+                        <p role="alert" className="text-xs text-rose-700 text-center mt-2 font-medium">
                           {submitError}
                         </p>
                       )}

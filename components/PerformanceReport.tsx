@@ -21,19 +21,19 @@ const allSheets: LightboxSheet[] = [
     title: "Water Consumption SPC Control Charts",
     subtitle: "30-Day Limits (UCL / LCL Bands) & Daily Anomaly Flags",
     docCategory: "Monthly Water Consumption Audit",
-    image: "/images/reports/water_consumption_spc_p3.png",
+    image: "/images/reports/sample_water_consumption_spc.svg",
     finding:
-      "Real-time EMF flowmeter tracking with Statistical Process Control (SPC) bands to catch pipe leaks early, eliminate water loss, and verify daily sewage intake.",
+      "Daily flowmeter readings are plotted against control limits, so unusual consumption is flagged in red and can be investigated instead of going unnoticed.",
   },
   {
     id: "mbbr-stability",
     pageBadge: "PAGE 11",
     title: "MBBR Inlet Process Stability Analysis",
-    subtitle: "Coefficient of Variation (CV = 49.21%) & Statistical Dispersion",
+    subtitle: "Coefficient of Variation (CV = 14.3%) & Statistical Dispersion",
     docCategory: "Biological Process Audit",
-    image: "/images/reports/water_consumption_stability_p11.png",
+    image: "/images/reports/sample_inlet_flow_stability.svg",
     finding:
-      "Measures biological process stability (CV 49.21%) so commercial facility managers can prevent shock loads and ensure consistent treated water quality.",
+      "In this sample month the inlet flow CV is 14.3%, rated Stable. Tracking it every month shows early when flow balancing needs attention.",
   },
   {
     id: "tank-levels",
@@ -41,19 +41,19 @@ const allSheets: LightboxSheet[] = [
     title: "Tank Level Control Charts & Breach Analytics",
     subtitle: "Continuous Volume Limits across Treated, Collection & Soft Water Tanks",
     docCategory: "Tank Volume & Level Audit",
-    image: "/images/reports/tank_level_control_charts_p2.png",
+    image: "/images/reports/sample_tank_level_control_charts.svg",
     finding:
-      "24×7 automated level monitoring across treated, collection, and soft water tanks to guarantee zero basement overflows and protect transfer pumps from running dry.",
+      "Daily levels for the treated, collection and soft water tanks are tracked against upper and lower limits, and breaches are marked so they can be followed up.",
   },
   {
     id: "tank-stability",
     pageBadge: "PAGE 05",
     title: "Treated Water Tank Process Stability Analysis",
-    subtitle: "Coefficient of Variation (CV = 29.04%) & Daily Level Zones",
+    subtitle: "Coefficient of Variation (CV = 9.9%) & Daily Level Zones",
     docCategory: "Water Availability Audit",
-    image: "/images/reports/tank_level_stability_p5.png",
+    image: "/images/reports/sample_treated_tank_stability.svg",
     finding:
-      "Proves 96.8% compliance in safe operating zones, ensuring your building always has continuous soft water for HVAC cooling towers and flush lines.",
+      "In this sample month the treated water level stays within ±2σ on 29 of 30 days, and the outlier day is clearly marked for follow-up.",
   },
 ]
 
@@ -83,12 +83,12 @@ function ChartCard({ title, badge, badgeTone = "live", image, alt, footerLeft, f
     >
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-navy-900/10 px-3 py-2">
         <span className="font-display text-[12px] font-bold text-navy-900 sm:text-[13px]">{title}</span>
-        <span className={`mono-label shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold ${badgeTone === "live" ? "bg-live-500/10 text-emerald-800" : "bg-amber-50 text-amber-700"}`}>
+        <span className={`mono-label shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${badgeTone === "live" ? "bg-live-500/10 text-emerald-800" : "bg-amber-50 text-amber-700"}`}>
           {badge}
         </span>
       </div>
 
-      <div className="relative mt-2 min-h-0 w-full flex-1 overflow-hidden rounded-xl border border-navy-900/10 bg-ice-50">
+      <div className="relative mt-2 h-64 w-full shrink-0 overflow-hidden sm:h-72 roomy:h-auto roomy:min-h-0 roomy:flex-1 rounded-xl border border-navy-900/10 bg-ice-50">
         <Image
           src={image}
           alt={alt}
@@ -96,15 +96,15 @@ function ChartCard({ title, badge, badgeTone = "live", image, alt, footerLeft, f
           sizes="(max-width: 1024px) 100vw, 35vw"
           className="object-cover object-top select-none transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-navy-950/10 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3 py-1.5 text-[10px] font-bold text-navy-900 shadow-soft">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-navy-950/10 opacity-0 backdrop-blur-[1px] transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3 py-1.5 text-[11px] font-bold text-navy-900 shadow-soft">
             <ZoomIn className="h-3 w-3 text-sky-700" />
-            Click to Inspect
+            View full page
           </span>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-navy-900/10 px-3 py-2 text-[10px] text-slate-600">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-navy-900/10 px-3 py-2 text-[11px] text-slate-600">
         <span>{footerLeft}</span>
         <span className="mono-label shrink-0 font-bold text-sky-700">{footerRight}</span>
       </div>
@@ -120,7 +120,7 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
   return (
     <section
       id="performance"
-      className="relative w-full overflow-hidden bg-white py-24 sm:py-28 lg:pb-10 roomy:h-screen roomy:pb-8 roomy:pt-20"
+      className="relative w-full overflow-hidden bg-white py-24 sm:py-28 lg:pb-10 roomy:h-screen roomy:min-h-[720px] roomy:pb-8 roomy:pt-20"
     >
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-sky-100/70 blur-[120px]" aria-hidden="true" />
@@ -175,9 +175,9 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
               })}
             </div>
 
-            <div className="group relative min-h-[200px] flex-1 overflow-hidden rounded-panel border border-navy-900/10 bg-ice-100 shadow-soft lg:min-h-0">
+            <div className="group relative min-h-[200px] flex-1 overflow-hidden rounded-panel border border-navy-900/10 bg-ice-100 shadow-soft roomy:min-h-[120px]">
               <Image
-                src="/images/crops/perf_plant.jpg"
+                src="/images/crops/perf_plant.webp"
                 alt="STP Sewage Treatment Plant Operations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 32vw"
@@ -189,8 +189,8 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-live-500" />
                 </span>
-                <span className="mono-label text-[9px] font-bold text-navy-900 sm:text-[10px]">
-                  Audited Client Site: Prestige Polygon
+                <span className="mono-label text-[11px] font-bold text-navy-900 sm:text-[11px]">
+                  Commercial STP Operations
                 </span>
               </div>
             </div>
@@ -216,20 +216,20 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                   </span>
                   <div>
                     <h3 className="font-display text-[13px] font-bold tracking-tight text-navy-900 sm:text-sm">
-                      Actual STP Performance Report
+                      Sample STP Performance Report
                     </h3>
-                    <p className="text-[10px] text-slate-600">
-                      Audited Engineering Telemetry &amp; Statistical Quality Records
+                    <p className="text-[11px] text-slate-600">
+                      Illustrative data in our monthly report format
                     </p>
                   </div>
                 </div>
 
                 <Tabs.List aria-label="Report sections" className="inline-flex shrink-0 items-center gap-1 self-start rounded-full border border-navy-900/10 bg-white p-1 shadow-soft sm:self-auto">
-                  <Tabs.Trigger value="water" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold text-slate-600 transition-all data-[state=active]:bg-sky-700 data-[state=active]:text-white">
+                  <Tabs.Trigger value="water" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[11px] font-bold text-slate-600 transition-all data-[state=active]:bg-sky-700 data-[state=active]:text-white">
                     <BookOpen className="h-3 w-3" />
                     <span>Water Consumption</span>
                   </Tabs.Trigger>
-                  <Tabs.Trigger value="tank" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold text-slate-600 transition-all data-[state=active]:bg-sky-700 data-[state=active]:text-white">
+                  <Tabs.Trigger value="tank" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[11px] font-bold text-slate-600 transition-all data-[state=active]:bg-sky-700 data-[state=active]:text-white">
                     <Layers className="h-3 w-3" />
                     <span>Tank Level Management</span>
                   </Tabs.Trigger>
@@ -242,19 +242,18 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                     <ChartCard
                       title="Water Consumption SPC"
                       badge="LIMIT CONTROL"
-                      image="/images/reports/water_consumption_spc_p3.png"
-                      alt="Water Consumption SPC Charts"
-                      footerLeft="Filter Feed, SBR & Flushing Lines"
+                      image="/images/reports/sample_water_consumption_spc.svg"
+                      alt="Sample water consumption control charts"
+                      footerLeft="Filter Feed, Flushing & Gardening"
                       footerRight="UCL / LCL Bands"
                       onZoom={() => setZoomedPageIdx(0)}
                     />
                     <ChartCard
                       title="MBBR Process Stability"
-                      badge="CV: 49.21%"
-                      badgeTone="amber"
-                      image="/images/reports/water_consumption_stability_p11.png"
-                      alt="MBBR Process Stability Analysis"
-                      footerLeft="Mean 77.60 KL • Std Dev 38.19 KL"
+                      badge="CV: 14.3%"
+                      image="/images/reports/sample_inlet_flow_stability.svg"
+                      alt="Sample MBBR inlet flow stability report"
+                      footerLeft="Mean 146.1 KL • Std Dev 20.9 KL"
                       footerRight="Variability Zones"
                       onZoom={() => setZoomedPageIdx(1)}
                     />
@@ -265,20 +264,20 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                   <div className="grid h-full min-h-0 grid-cols-1 gap-3 md:grid-cols-2">
                     <ChartCard
                       title="Tank Level Control Charts"
-                      badge="ZERO OVERFLOWS"
-                      image="/images/reports/tank_level_control_charts_p2.png"
-                      alt="Tank Level Control Charts"
-                      footerLeft="Treated Water (100%), Collection, Soft"
-                      footerRight="31-Day Limits"
+                      badge="BREACHES FLAGGED"
+                      image="/images/reports/sample_tank_level_control_charts.svg"
+                      alt="Sample tank level control charts"
+                      footerLeft="Treated, Collection & Soft Water"
+                      footerRight="30-Day Limits"
                       onZoom={() => setZoomedPageIdx(2)}
                     />
                     <ChartCard
                       title="Treated Tank Process Stability"
-                      badge="CV: 29.04%"
-                      image="/images/reports/tank_level_stability_p5.png"
-                      alt="Treated Water Tank Stability Analysis"
-                      footerLeft="Mean Level 64.29% • Std Dev 18.67%"
-                      footerRight="96.8% Safe Band"
+                      badge="CV: 9.9%"
+                      image="/images/reports/sample_treated_tank_stability.svg"
+                      alt="Sample treated water tank stability report"
+                      footerLeft="Mean Level 67.2% • Std Dev 6.6%"
+                      footerRight="29 of 30 days in ±2σ"
                       onZoom={() => setZoomedPageIdx(3)}
                     />
                   </div>

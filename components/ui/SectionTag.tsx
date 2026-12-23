@@ -17,9 +17,9 @@ export function SectionTag({ children, tone = "light", className = "" }: Section
 
   return (
     <span
-      className={`inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 mono-label text-[10px] sm:text-[11px] font-bold w-fit ${
+      className={`inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 mono-label text-[11px] font-bold w-fit ${
         isDark
-          ? "glass-dark text-sky-300"
+          ? "bg-navy-900/60 text-sky-300"
           : "bg-ice-100/80 border border-sky-200/70 text-sky-700"
       } ${className}`}
     >
