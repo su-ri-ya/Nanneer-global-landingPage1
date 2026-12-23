@@ -15,10 +15,16 @@ import {
   Clock,
   ShieldCheck,
   Loader2,
+  MessageSquare,
 } from "lucide-react"
 import { SectionTag } from "@/components/ui/SectionTag"
+import { SITE, whatsappLink } from "@/lib/site"
 
 export function ContactForm() {
+  const [name, setName] = useState("")
+  const [phone, setPhone] = useState("")
+  const [website, setWebsite] = useState("")
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [email, setEmail] = useState("")
   const [buildingType, setBuildingType] = useState("Commercial Office / IT Park")
   const [capacity, setCapacity] = useState("")
@@ -45,6 +51,7 @@ export function ContactForm() {
     if (!email || isSubmitting) return
 
     setIsSubmitting(true)
+    setSubmitError(null)
 
     try {
       const res = await fetch("/api/contact", {
@@ -54,6 +61,9 @@ export function ContactForm() {
         },
         body: JSON.stringify({
           type: "assessment",
+          name,
+          phone,
+          website,
           email,
           buildingType,
           capacity: capacity || "Not specified",
@@ -63,21 +73,23 @@ export function ContactForm() {
       if (!res.ok) {
         throw new Error("Submission failed")
       }
+      setIsSubmitted(true)
     } catch {
-      // Fallback gracefully so client UI doesn't stall
+      setSubmitError(
+        `We could not send your request. Please try again, call ${SITE.phoneDisplay} or email ${SITE.email}.`
+      )
     } finally {
       setIsSubmitting(false)
-      setIsSubmitted(true)
     }
   }
 
   const fieldClass =
-    "w-full rounded-xl border border-navy-900/10 bg-ice-50/70 px-4 py-3.5 text-sm text-navy-900 shadow-soft placeholder:text-slate-400 transition-all focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/15"
+    "w-full rounded-xl border border-navy-900/10 bg-ice-50/70 px-4 py-3 text-base sm:text-sm text-navy-900 shadow-soft placeholder:text-slate-500 transition-all focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-500/15"
 
   return (
     <section
       id="contact"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-white py-24 sm:py-28 lg:py-32 roomy:flex roomy:h-screen roomy:flex-col roomy:justify-center roomy:py-16"
+      className="relative w-full overflow-hidden bg-white pb-20 pt-24 sm:pb-24 roomy:flex roomy:min-h-screen roomy:flex-col roomy:justify-center roomy:pb-12 roomy:pt-24"
     >
       <div className="network-grid pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
       <div
@@ -96,7 +108,7 @@ export function ContactForm() {
         >
           <div className="group relative h-[320px] overflow-hidden rounded-tile bg-navy-900 shadow-soft sm:h-[420px] lg:h-[480px] roomy:h-[min(54vh,480px)]">
             <Image
-              src="/images/crops/contact_plant.jpg"
+              src="/images/crops/contact_plant.webp"
               alt="STP Aeration Facility & Control Station"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
@@ -109,17 +121,17 @@ export function ContactForm() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-live-500" />
               </span>
-              <span className="mono-label text-[9px] font-bold text-white sm:text-[10px]">
+              <span className="mono-label text-[11px] font-bold text-white sm:text-[11px]">
                 STP RAPID ASSESSMENT DESK
               </span>
             </div>
 
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-navy-950/85 px-4 py-3 backdrop-blur-md sm:inset-x-5 sm:bottom-5">
-              <span className="mono-label flex items-center gap-1.5 text-[10px] font-bold text-sky-300">
+              <span className="mono-label flex items-center gap-1.5 text-[11px] font-bold text-sky-300">
                 <Clock className="h-3.5 w-3.5 text-sky-400" />
                 24×7 OPERATIONS DESK
               </span>
-              <span className="mono-label flex items-center gap-1.5 text-[10px] font-bold text-live-400">
+              <span className="mono-label flex items-center gap-1.5 text-[11px] font-bold text-live-400">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 CPCB / SPCB
               </span>
@@ -129,49 +141,59 @@ export function ContactForm() {
           {/* Glass info card */}
           <div className="glass-light rounded-panel p-5 shadow-soft sm:p-6 roomy:flex-1 roomy:p-6">
             <div className="flex items-center justify-between border-b border-navy-900/10 pb-4">
-              <span className="mono-label flex items-center gap-2 text-[10px] font-bold text-sky-700 sm:text-[11px]">
+              <span className="mono-label flex items-center gap-2 text-[11px] font-bold text-sky-700 sm:text-[11px]">
                 <Sparkles className="h-3.5 w-3.5 text-sky-600" />
                 DIRECT OPERATIONS LINE
               </span>
-              <span className="mono-label inline-flex items-center gap-1.5 rounded-full border border-live-500/25 bg-live-500/10 px-2.5 py-1 text-[9px] font-bold text-emerald-800">
+              <span className="mono-label inline-flex items-center gap-1.5 rounded-full border border-live-500/25 bg-live-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-live-500" />
                 Active Now
               </span>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <a
-                href="tel:+919840023456"
+                href={SITE.phoneHref}
                 className="group flex items-center gap-3 rounded-2xl border border-navy-900/10 bg-white/70 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-white"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-soft transition-transform duration-300 group-hover:scale-110">
                   <Phone className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-mono text-[10px] text-slate-500">Call Operations</span>
+                  <span className="block font-mono text-[11px] text-slate-600">Call Operations</span>
                   <span className="block truncate font-mono text-[13px] font-bold text-navy-900 group-hover:text-sky-700">
-                    +91 98400 23456
+                    {SITE.phoneDisplay}
                   </span>
                 </span>
               </a>
 
               <a
-                href="mailto:contact@nanneer.com"
+                href={`mailto:${SITE.email}`}
                 className="group flex items-center gap-3 rounded-2xl border border-navy-900/10 bg-white/70 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-white"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-600 text-white shadow-soft transition-transform duration-300 group-hover:scale-110">
                   <Mail className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-mono text-[10px] text-slate-500">Official Email</span>
+                  <span className="block font-mono text-[11px] text-slate-600">Official Email</span>
                   <span className="block truncate font-mono text-[13px] font-bold text-navy-900 group-hover:text-sky-700">
-                    contact@nanneer.com
+                    {SITE.email}
                   </span>
                 </span>
               </a>
             </div>
 
-            <p className="mt-4 flex items-center gap-1.5 font-mono text-[10px] text-slate-500">
+            <a
+              href={whatsappLink("Hello Nanneer Consultancy, I would like to discuss our STP")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-[13px] font-bold text-emerald-800 transition hover:bg-emerald-100"
+            >
+              <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              Chat on WhatsApp
+            </a>
+
+            <p className="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
               <MapPin className="h-3 w-3 text-sky-600" />
               Headquarters: Chennai
             </p>
@@ -195,7 +217,8 @@ export function ContactForm() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  className="space-y-5 py-12 text-center"
+                  role="status"
+                  className="my-auto space-y-5 py-12 text-center"
                 >
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-live-500/30 bg-live-500/10 text-live-600">
                     <CheckCircle2 className="h-9 w-9 stroke-[2.5]" />
@@ -204,16 +227,19 @@ export function ContactForm() {
                     Assessment Request Received!
                   </h3>
                   <p className="mx-auto max-w-md text-sm leading-relaxed text-slate-600">
-                    Thank you. We have sent a confirmation to{" "}
-                    <span className="font-mono font-bold text-sky-700">{email}</span>. A senior
-                    Nanneer STP operations engineer will contact you shortly to review your{" "}
+                    Thank you. We will reply to{" "}
+                    <span className="font-mono font-bold text-sky-700">{email}</span>
+                    {" "}to review your{" "}
                     <span className="font-semibold text-navy-900">{buildingType}</span> requirements.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setIsSubmitted(false)
+                      setName("")
+                      setPhone("")
                       setEmail("")
+                      setCapacity("")
                     }}
                     className="rounded-full bg-sky-600 px-8 py-3 text-xs font-bold text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-sky-700"
                   >
@@ -232,7 +258,7 @@ export function ContactForm() {
                     <SectionTag>RAPID STP ASSESSMENT &amp; AUDIT</SectionTag>
                     <h2 className="mt-5 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-bold leading-[1.05] tracking-[-0.04em] text-navy-900 text-balance roomy:mt-3 roomy:text-[2rem]">
                       Is Your STP Performing{" "}
-                      <span className="bg-gradient-to-r from-sky-600 to-cyan-500 bg-clip-text text-transparent">
+                      <span className="bg-gradient-to-r from-sky-700 to-cyan-600 bg-clip-text text-transparent">
                         at Its Best?
                       </span>
                     </h2>
@@ -240,6 +266,38 @@ export function ContactForm() {
                       Connect with our engineering team to review water recovery, compliance, and
                       O&amp;M reliability.
                     </p>
+                  </div>
+
+                  {/* Name + phone */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <label htmlFor="contact-name" className="block text-sm font-bold text-navy-900">
+                        Your Name <span className="text-[11px] font-normal text-slate-600">(optional)</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        autoComplete="name"
+                        maxLength={120}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className={fieldClass}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor="contact-phone" className="block text-sm font-bold text-navy-900">
+                        Phone <span className="text-[11px] font-normal text-slate-600">(optional)</span>
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        autoComplete="tel"
+                        maxLength={30}
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className={fieldClass}
+                      />
+                    </div>
                   </div>
 
                   {/* Work email */}
@@ -252,6 +310,8 @@ export function ContactForm() {
                       <input
                         id="work-email"
                         type="email"
+                        autoComplete="email"
+                        maxLength={200}
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -289,7 +349,7 @@ export function ContactForm() {
                             >
                               {isSelected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                             </span>
-                            <span className="truncate">{opt}</span>
+                            <span>{opt}</span>
                           </button>
                         )
                       })}
@@ -301,11 +361,12 @@ export function ContactForm() {
                     <div className="space-y-2">
                       <label htmlFor="capacity" className="flex items-center gap-2 text-sm font-bold text-navy-900">
                         <Gauge className="h-4 w-4 text-sky-600" />
-                        STP capacity <span className="text-[11px] font-normal text-slate-500">(optional)</span>
+                        STP capacity <span className="text-[11px] font-normal text-slate-600">(optional)</span>
                       </label>
                       <input
                         id="capacity"
                         type="text"
+                        maxLength={60}
                         value={capacity}
                         onChange={(e) => setCapacity(e.target.value)}
                         placeholder="e.g. 250 KLD"
@@ -335,6 +396,22 @@ export function ContactForm() {
 
                   {/* Submit */}
                   <div className="pt-2">
+                    {/* Honeypot: hidden from people, filled in by bots */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                    />
+                    {submitError && (
+                      <p role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                        {submitError}
+                      </p>
+                    )}
                     <button
                       type="submit"
                       disabled={isSubmitting}

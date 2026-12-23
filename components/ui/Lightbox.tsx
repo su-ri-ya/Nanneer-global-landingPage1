@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
+import { useDialogFocus } from "@/lib/useDialogFocus"
 import {
   FileText,
   ZoomIn,
@@ -49,6 +50,7 @@ export function Lightbox({
   const isWheelThrottled = useRef(false)
 
   const isOpen = activeIndex !== null
+  useDialogFocus(isOpen, modalRef)
   const activeSheet = isOpen ? sheets[activeIndex] : null
 
   useEffect(() => {
@@ -118,13 +120,13 @@ export function Lightbox({
     return () => el.removeEventListener("wheel", onWheelNative)
   }, [isOpen, zoomScale, sheets.length, onIndexChange])
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleMouseDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true
     hasDraggedRef.current = false
     dragStartRef.current = { x: e.clientX - panOffset.x, y: e.clientY - panOffset.y }
   }
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return
     const dx = e.clientX - dragStartRef.current.x - panOffset.x
     const dy = e.clientY - dragStartRef.current.y - panOffset.y
@@ -205,11 +207,12 @@ export function Lightbox({
 
           <motion.div
             ref={modalRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-[92vh] max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-tile border border-navy-900/10 bg-white shadow-float overscroll-contain"
+            className="relative z-10 flex h-[92dvh] max-h-[92dvh] w-full max-w-5xl flex-col outline-none overflow-hidden rounded-tile border border-navy-900/10 bg-white shadow-float overscroll-contain"
           >
             {/* Header */}
             <div className="flex shrink-0 flex-col gap-2.5 border-b border-navy-900/10 bg-ice-50 px-4 py-3 text-navy-900 md:flex-row md:items-center md:justify-between">
@@ -219,17 +222,17 @@ export function Lightbox({
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="mono-label rounded border border-sky-200/70 bg-white px-2 py-0.5 text-[9px] font-bold text-sky-700">
+                    <span className="mono-label rounded border border-sky-200/70 bg-white px-2 py-0.5 text-[11px] font-bold text-sky-700">
                       {activeSheet.docCategory}
                     </span>
                     <h4 className="font-display text-xs font-bold tracking-tight text-navy-900 sm:text-sm">
                       {activeSheet.title}
                     </h4>
                   </div>
-                  <p className="mt-1 flex max-w-2xl items-start gap-1.5 text-[10.5px] font-medium leading-snug text-slate-600 sm:text-[11px]">
+                  <p className="mt-1 flex max-w-2xl items-start gap-1.5 text-[11px] font-medium leading-snug text-slate-600 sm:text-[11px]">
                     <span className="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-live-500" />
                     <span>
-                      <strong className="font-bold text-navy-900">What this proves: </strong>
+                      <strong className="font-bold text-navy-900">What this shows: </strong>
                       {activeSheet.finding}
                     </span>
                   </p>
@@ -246,7 +249,7 @@ export function Lightbox({
                       if (newScale <= 1) setPanOffset({ x: 0, y: 0 })
                     }}
                     disabled={zoomScale <= 1}
-                    className="rounded p-1 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900 disabled:opacity-40"
+                    className="rounded p-2 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900 disabled:opacity-40"
                     title="Zoom Out"
                     aria-label="Zoom out"
                   >
@@ -258,7 +261,7 @@ export function Lightbox({
                       setZoomScale(1)
                       setPanOffset({ x: 0, y: 0 })
                     }}
-                    className="rounded px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-navy-900 transition hover:bg-ice-100"
+                    className="rounded px-1.5 py-0.5 font-mono text-[11px] font-bold text-navy-900 transition hover:bg-ice-100"
                     title="Click to Reset to 100% Fit"
                   >
                     {Math.round(zoomScale * 100)}%
@@ -267,7 +270,7 @@ export function Lightbox({
                     type="button"
                     onClick={() => setZoomScale((prev) => Math.min(2.5, +(prev + 0.4).toFixed(1)))}
                     disabled={zoomScale >= 2.5}
-                    className="rounded p-1 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900 disabled:opacity-40"
+                    className="rounded p-2 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900 disabled:opacity-40"
                     title="Zoom In"
                     aria-label="Zoom in"
                   >
@@ -283,13 +286,13 @@ export function Lightbox({
                         prev !== null && prev > 0 ? prev - 1 : sheets.length - 1
                       )
                     }
-                    className="rounded p-1 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900"
+                    className="rounded p-2 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900"
                     title="Previous Page (Up / Left Arrow / Scroll Up)"
                     aria-label="Previous page"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="px-2 font-mono text-[10px] font-bold text-navy-900">
+                  <span className="px-2 font-mono text-[11px] font-bold text-navy-900">
                     {(activeIndex ?? 0) + 1} / {sheets.length}
                   </span>
                   <button
@@ -299,7 +302,7 @@ export function Lightbox({
                         prev !== null && prev < sheets.length - 1 ? prev + 1 : 0
                       )
                     }
-                    className="rounded p-1 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900"
+                    className="rounded p-2 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900"
                     title="Next Page (Down / Right Arrow / Scroll Down)"
                     aria-label="Next page"
                   >
@@ -310,7 +313,7 @@ export function Lightbox({
                 <button
                   type="button"
                   onClick={() => onIndexChange(null)}
-                  className="rounded-xl p-1.5 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900"
+                  className="rounded-xl p-2 text-slate-600 transition hover:bg-ice-100 hover:text-navy-900"
                   title="Close (Esc)"
                   aria-label="Close document viewer"
                 >
@@ -321,14 +324,14 @@ export function Lightbox({
 
             {/* Canvas */}
             <div
-              className={`relative flex flex-1 items-center justify-center overflow-hidden bg-slate-100/90 p-2 select-none sm:p-3 ${
+              className={`relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden bg-slate-100/90 p-2 select-none sm:p-3 ${
                 zoomScale > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
               }`}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-              onDoubleClick={toggleZoom}
+              onPointerDown={handleMouseDown}
+              onPointerMove={handleMouseMove}
+              onPointerUp={handleMouseUp}
+              onPointerCancel={handleMouseUp}
+              onPointerLeave={handleMouseUp}
             >
               <button
                 type="button"
@@ -389,11 +392,11 @@ export function Lightbox({
                 <ChevronRight className="h-5 w-5" />
               </button>
 
-              <div className="pointer-events-none absolute bottom-2.5 z-20 flex items-center gap-1.5 rounded-full border border-navy-900/10 bg-white/95 px-3.5 py-1 font-mono text-[9.5px] text-navy-900 shadow-soft backdrop-blur-md">
+              <div className="pointer-events-none absolute bottom-2.5 z-20 flex items-center gap-1.5 rounded-full border border-navy-900/10 bg-white/95 px-3.5 py-1 font-mono text-[11px] text-navy-900 shadow-soft backdrop-blur-md">
                 {zoomScale > 1 ? (
-                  <span>Click or double-click to reset (100%) • Drag to pan</span>
+                  <span>Tap to reset • Drag to move</span>
                 ) : (
-                  <span>Click image to zoom in (180%) • Use + / − for custom zoom</span>
+                  <span>Tap the page to zoom in</span>
                 )}
               </div>
             </div>

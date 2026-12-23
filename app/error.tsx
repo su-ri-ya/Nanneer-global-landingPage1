@@ -16,8 +16,8 @@ export default function Error({
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
       <div className="bg-white p-6 rounded-xl border border-rose-200 shadow-md max-w-md w-full text-center">
-        <h2 className="text-lg font-bold text-rose-700 mb-2">Something went wrong</h2>
-        <p className="text-xs text-slate-600 mb-4">{error.message || "An unexpected error occurred."}</p>
+        <h1 className="text-lg font-bold text-rose-700 mb-2">Something went wrong</h1>
+        <p className="text-xs text-slate-600 mb-4">Please try again. If it keeps happening, call or email our team.</p>
         <button
           onClick={() => reset()}
           className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-semibold transition-colors"

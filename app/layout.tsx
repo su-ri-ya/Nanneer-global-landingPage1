@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next"
+import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google"
+import { SITE } from "@/lib/site"
 import "./globals.css"
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" })
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" })
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" })
 
 export const viewport: Viewport = {
   themeColor: "#0284c7",
@@ -14,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Nanneer Consultancy",
   },
   description:
-    "Nanneer Consultancy delivers complete 24×7 commercial STP operations, treated water recovery, MBBR biological management, tertiary filtration, and TNPCB compliance with monthly accountability.",
+    "24×7 STP operations and maintenance for commercial buildings in Chennai and Tamil Nadu. Water recovery, preventive maintenance and documented monthly reports.",
   keywords: [
     "Nanneer Consultancy",
     "STP operations and maintenance",
@@ -48,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/nanneer_consultancy_logo.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Nanneer Consultancy - Commercial STP Operations",
@@ -60,7 +66,7 @@ export const metadata: Metadata = {
     title: "Nanneer Consultancy | Commercial STP Operations & Maintenance",
     description:
       "Complete 24×7 STP operations, water recovery, and monthly performance reporting with absolute accountability.",
-    images: ["/nanneer_consultancy_logo.png"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -75,24 +81,23 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/logo.png", type: "image/png" },
-      { url: "/nanneer_consultancy_logo.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
-    apple: "/logo.png",
+    apple: "/apple-touch-icon.png",
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
-  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 }
 
 const organizationSchema = {
-  "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
+  "@id": `${SITE.url}/#organization`,
   name: "Nanneer Consultancy",
   url: "https://nanneerconsultancy.com",
-  logo: "https://nanneerconsultancy.com/nanneer_consultancy_logo.png",
-  image: "https://nanneerconsultancy.com/nanneer_consultancy_logo.png",
+  logo: "https://nanneerconsultancy.com/logo.png",
+  image: "https://nanneerconsultancy.com/og-image.jpg",
   description:
     "Premier environmental and sewage treatment plant (STP) operations & maintenance consultancy for commercial buildings, tech parks, hospitals, and residential townships across Tamil Nadu and India.",
   address: {
@@ -143,17 +148,32 @@ const organizationSchema = {
   },
 }
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationSchema,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en-IN" className={`${jakarta.variable} ${grotesk.variable} ${jetbrains.variable}`}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-teal-500 selection:text-white">

@@ -1,7 +1,7 @@
 import React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Home, Activity, ArrowLeft } from "lucide-react"
+import { Home, Mail, ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
@@ -31,7 +31,7 @@ export default function NotFound() {
             Pipeline Route Unavailable
           </h1>
           <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-            The page you are looking for has been moved, renamed, or does not exist. Use the navigation links below to return to the active plant operations.
+            The page you are looking for has been moved, renamed, or does not exist. Use the links below to get back on track.
           </p>
         </div>
 
@@ -51,15 +51,15 @@ export default function NotFound() {
           </Link>
 
           <Link
-            href="/schematic"
+            href="/#contact"
             className="p-3.5 rounded-xl bg-white border border-sky-100 hover:border-sky-300 shadow-xs hover:shadow-md transition-all group flex flex-col justify-between"
           >
             <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center mb-2 group-hover:bg-sky-600 group-hover:text-white transition-colors">
-              <Activity className="w-4 h-4" />
+              <Mail className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-bold text-xs text-slate-800 block">SCADA Mimic</span>
-              <span className="text-[10px] text-slate-500">2.5D Digital Twin</span>
+              <span className="font-bold text-xs text-slate-800 block">Contact</span>
+              <span className="text-[10px] text-slate-500">Discuss your STP</span>
             </div>
           </Link>
         </div>

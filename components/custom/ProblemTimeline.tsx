@@ -5,9 +5,9 @@ import { motion } from "framer-motion"
 import { Droplet, AlertTriangle, ClipboardList, Users } from "lucide-react"
 
 const problems = [
-  { title: "Water Wastage", desc: "Treated water not fully utilized.", icon: Droplet },
+  { title: "Water Wastage", desc: "Treated water goes unused while fresh water is bought in.", icon: Droplet },
   { title: "Unexpected Incidents", desc: "Overflows, breakdowns and complaints.", icon: AlertTriangle },
-  { title: "Poor Documentation", desc: "Incomplete logs and missing records.", icon: ClipboardList },
+  { title: "Poor Documentation", desc: "Incomplete logs right when an inspection is due.", icon: ClipboardList },
   { title: "Manpower Dependency", desc: "Constant supervision and follow-ups.", icon: Users },
 ]
 
@@ -17,7 +17,7 @@ const problems = [
  */
 export function ProblemTimeline() {
   return (
-    <section className="relative w-full bg-white pb-20 lg:pb-28 roomy:flex roomy:h-screen roomy:flex-col roomy:justify-center roomy:py-20">
+    <section className="relative w-full bg-white pb-20 lg:pb-28 roomy:flex roomy:h-screen roomy:min-h-[700px] roomy:flex-col roomy:justify-center roomy:py-20">
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 sm:px-8 roomy:flex roomy:min-h-0 roomy:flex-1 roomy:flex-col roomy:justify-center">
       <motion.div

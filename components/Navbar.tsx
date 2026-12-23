@@ -1,21 +1,19 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, Menu, X } from "lucide-react"
 
-const NAV_ITEMS = [
-  { label: "Why Nanneer", href: "#why-nanneer", id: "why-nanneer" },
-  { label: "Our Approach", href: "#our-approach", id: "our-approach" },
-  { label: "Performance", href: "#performance", id: "performance" },
-  { label: "Contact", href: "#contact", id: "contact" },
-]
+import { NAV_ITEMS } from "@/lib/site"
+import { useDialogFocus } from "@/lib/useDialogFocus"
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>("why-nanneer")
+  const drawerRef = useRef<HTMLElement>(null)
+  useDialogFocus(mobileMenuOpen, drawerRef)
 
   const updateActiveSection = () => {
     const sectionIds = NAV_ITEMS.map((item) => item.id)
@@ -84,6 +82,21 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
+    if (!mobileMenuOpen) return
+    const desktop = window.matchMedia("(min-width: 768px)")
+    const close = () => setMobileMenuOpen(false)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close()
+    }
+    window.addEventListener("keydown", onKeyDown)
+    desktop.addEventListener("change", close)
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+      desktop.removeEventListener("change", close)
+    }
+  }, [mobileMenuOpen])
+
+  useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden"
       updateActiveSection()
@@ -103,7 +116,7 @@ export function Navbar() {
     setTimeout(() => {
       const targetElement = document.getElementById(targetId)
       if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth" })
+        targetElement.scrollIntoView()
         window.history.pushState(null, "", `#${targetId}`)
       }
     }, 20)
@@ -124,7 +137,7 @@ export function Navbar() {
             <Link
               href="/"
               className="flex shrink-0 items-center transition-transform duration-300 hover:scale-[1.03]"
-              aria-label="Home"
+              aria-label="Nanneer Consultancy home"
             >
               <span className="relative h-7 w-24 sm:h-9 sm:w-32 md:h-10 md:w-40">
                 <Image
@@ -150,7 +163,7 @@ export function Navbar() {
                     key={item.id}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.id)}
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={isActive ? "location" : undefined}
                     className={`relative rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-300 lg:text-sm ${
                       isActive
                         ? "bg-ice-100 text-sky-700"
@@ -168,7 +181,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, "contact")}
-                className="hidden items-center gap-2 rounded-full bg-sky-700 px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_30px_-12px_rgba(14,165,233,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-600 sm:inline-flex lg:px-5"
+                className="group hidden items-center gap-2 rounded-full bg-sky-700 px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_30px_-12px_rgba(14,165,233,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-600 sm:inline-flex lg:px-5"
               >
                 <span>Discuss Your STP</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -177,8 +190,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-navy-900 transition hover:bg-ice-100 md:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-navy-900 transition hover:bg-ice-100 md:hidden"
                 aria-label="Open navigation menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -198,8 +213,13 @@ export function Navbar() {
 
       {/* Mobile drawer */}
       <aside
-        className={`fixed inset-y-0 right-0 z-[61] flex h-dvh w-[300px] max-w-[86vw] flex-col justify-between bg-white text-navy-900 shadow-float transition-transform duration-300 ease-out md:hidden ${
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        id="mobile-navigation"
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
+        className={`fixed inset-y-0 right-0 z-[61] flex h-dvh w-[300px] max-w-[86vw] flex-col justify-between bg-white text-navy-900 shadow-float outline-none transition-[transform,visibility] duration-300 ease-out md:hidden ${
+          mobileMenuOpen ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
         aria-label="Mobile navigation"
       >
@@ -212,7 +232,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-navy-900/60 transition hover:bg-ice-100 hover:text-navy-900"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-navy-900/60 transition hover:bg-ice-100 hover:text-navy-900"
             aria-label="Close navigation menu"
           >
             <X className="h-5 w-5" />
@@ -220,7 +240,7 @@ export function Navbar() {
         </div>
 
         <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6" aria-label="Mobile">
-          <p className="mono-label px-3 pb-2 text-[10px] text-navy-900/40">Current Sections</p>
+          <p className="mono-label px-3 pb-2 text-[11px] text-slate-600">On this page</p>
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -228,7 +248,7 @@ export function Navbar() {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.id)}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={isActive ? "location" : undefined}
                 className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm transition-all duration-200 ${
                   isActive
                     ? "border-sky-500/25 bg-ice-100 font-bold text-sky-700"
@@ -251,8 +271,8 @@ export function Navbar() {
             <span>Discuss Your STP</span>
             <ArrowRight className="h-4 w-4" />
           </a>
-          <p className="mono-label text-center text-[10px] text-navy-900/40">
-            Zero Capex • Guaranteed Compliance
+          <p className="mono-label text-center text-[11px] text-slate-600">
+            24×7 STP Operations • Chennai
           </p>
         </div>
       </aside>

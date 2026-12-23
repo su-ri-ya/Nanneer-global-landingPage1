@@ -9,15 +9,56 @@ interface ContactRequestBody {
   capacity?: string
   improvement?: string
   message?: string
+  phone?: string
+  /** Honeypot: must stay empty */
+  website?: string
 }
+
+const EMAIL_PATTERN = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/
+
+/** Trim and length-limit untrusted input. */
+function clean(value: unknown, maxLength: number) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : ""
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
+const singleLine = (value: string) => value.replace(/[\r\n]+/g, " ")
 
 export async function POST(req: Request) {
   try {
-    const body: ContactRequestBody = await req.json()
+    const body = (await req.json().catch(() => null)) as Partial<ContactRequestBody> | null
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ success: false, error: "Invalid request." }, { status: 400 })
+    }
 
-    const { email, name, buildingType, capacity, improvement, message, type = "assessment" } = body
+    // Bots fill the hidden field: accept silently without sending anything
+    if (clean(body.website, 200)) {
+      return NextResponse.json({ success: true })
+    }
 
-    if (!email || !email.includes("@")) {
+    const type = body.type === "report" ? "report" : "assessment"
+    const rawEmail = clean(body.email, 200)
+    const rawName = singleLine(clean(body.name, 120))
+    const rawBuildingType = singleLine(clean(body.buildingType, 120))
+
+    // Escaped copies for the HTML email body
+    const email = escapeHtml(rawEmail)
+    const name = escapeHtml(rawName)
+    const phone = escapeHtml(clean(body.phone, 30))
+    const buildingType = escapeHtml(rawBuildingType)
+    const capacity = escapeHtml(clean(body.capacity, 60))
+    const improvement = escapeHtml(clean(body.improvement, 120))
+    const message = escapeHtml(clean(body.message, 4000))
+
+    if (!EMAIL_PATTERN.test(rawEmail)) {
       return NextResponse.json(
         { success: false, error: "A valid email address is required." },
         { status: 400 }
@@ -36,8 +77,8 @@ export async function POST(req: Request) {
 
     const subject =
       type === "report"
-        ? `[STP Report Request] New Inquiry from ${name || email}`
-        : `[Technical STP Assessment] New Inquiry for ${buildingType || "Commercial Facility"}`
+        ? `[STP Report Request] New Inquiry from ${rawName || rawEmail}`
+        : `[Technical STP Assessment] New Inquiry for ${rawBuildingType || "Commercial Facility"}`
 
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
@@ -65,6 +106,11 @@ export async function POST(req: Request) {
                 <a href="mailto:${email}" style="color: #0284c7; text-decoration: none;">${email}</a>
               </td>
             </tr>
+            ${phone ? `
+            <tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">Phone:</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a;">${phone}</td>
+            </tr>` : ""}
             ${buildingType ? `
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">Facility Type:</td>
@@ -87,7 +133,7 @@ export async function POST(req: Request) {
             </tr>` : ""}
             <tr>
               <td style="padding: 10px 0; color: #64748b; font-weight: 500;">Received At:</td>
-              <td style="padding: 10px 0; color: #64748b;">${new Date().toLocaleString()}</td>
+              <td style="padding: 10px 0; color: #64748b;">${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</td>
             </tr>
           </table>
         </div>
@@ -99,6 +145,15 @@ export async function POST(req: Request) {
     `
 
     if (isPlaceholder) {
+      // Never report success for a lead that was not delivered to anyone
+      if (process.env.NODE_ENV === "production") {
+        console.error("[Contact API] SMTP credentials are not configured; inquiry was not delivered.")
+        return NextResponse.json(
+          { success: false, error: "We could not send your request. Please call or email us." },
+          { status: 503 }
+        )
+      }
+
       console.warn(
         "[Contact API] SMTP credentials not configured yet in .env.local. Submission logged successfully:\n",
         { type, email, name, buildingType, capacity, improvement, message }
@@ -114,6 +169,9 @@ export async function POST(req: Request) {
       host,
       port,
       secure,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
       auth: {
         user,
         pass,
@@ -123,7 +181,7 @@ export async function POST(req: Request) {
     await transporter.sendMail({
       from,
       to,
-      replyTo: email,
+      replyTo: rawEmail,
       subject,
       html: htmlContent,
     })
@@ -132,12 +190,12 @@ export async function POST(req: Request) {
       success: true,
       message: "Thank you! Your inquiry has been sent successfully.",
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Contact API Error]:", error)
     return NextResponse.json(
       {
         success: false,
-        error: error?.message || "Failed to send inquiry. Please try again later.",
+        error: "We could not send your request. Please try again or call us.",
       },
       { status: 500 }
     )

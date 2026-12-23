@@ -13,13 +13,13 @@ export function StpProcessSimulation() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span className="text-[9.5px] sm:text-[11px] font-mono font-bold tracking-wider uppercase text-slate-700">
+          <span className="text-[10.5px] sm:text-[11px] font-mono font-bold tracking-wider uppercase text-slate-700">
             24×7 Pure Flow Process Simulation
           </span>
         </div>
 
         {/* Target Badge */}
-        <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] sm:text-[10px] font-mono font-bold shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono font-bold shrink-0">
           <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" />
           <span>≥99% Water Recovery</span>
           <span className="whitespace-nowrap">&nbsp;&amp; Circular Reuse</span>
@@ -37,9 +37,17 @@ export function StpProcessSimulation() {
           }}
         />
 
+        <div
+          className="relative h-full w-full overflow-x-auto overflow-y-hidden sm:overflow-hidden"
+          role="region"
+          aria-label="Animated STP process flow, scrolls sideways on small screens"
+          tabIndex={0}
+        >
         <svg
           viewBox="0 25 1000 425"
-          className="w-full h-full object-contain"
+          role="img"
+          aria-label="STP process: screening, aeration, clarification, disinfection, filtration and reuse"
+          className="h-full w-full min-w-[565px] object-contain sm:min-w-0"
           preserveAspectRatio="xMidYMid meet"
         >
           <defs>
@@ -516,6 +524,7 @@ export function StpProcessSimulation() {
             </text>
           </g>
         </svg>
+        </div>
       </div>
     </div>
   )
