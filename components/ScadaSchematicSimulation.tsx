@@ -8,6 +8,8 @@ import {
   RotateCcw,
   Sliders,
   Activity,
+  Maximize2,
+  Minimize2,
 } from "lucide-react"
 
 type PumpStatus = "RUNNING" | "STANDBY" | "STOPPED"
@@ -28,6 +30,28 @@ export function ScadaSchematicSimulation() {
   const [simSpeed, setSimSpeed] = useState<number>(1)
   const [controlMode, setControlMode] = useState<"AUTO" | "MANUAL">("AUTO")
   const [selectedAsset, setSelectedAsset] = useState<string | null>(null)
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
+
+  const toggleFullscreen = () => {
+    if (typeof document === "undefined") return
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {})
+      setIsFullscreen(true)
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {})
+      }
+      setIsFullscreen(false)
+    }
+  }
+
+  useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(!!document.fullscreenElement)
+    }
+    document.addEventListener("fullscreenchange", handleFsChange)
+    return () => document.removeEventListener("fullscreenchange", handleFsChange)
+  }, [])
   const [showTelemetryBadges, setShowTelemetryBadges] = useState<boolean>(true)
   const filterVesselOption: 1 | 2 | 3 | 4 = 3
 
@@ -814,82 +838,59 @@ export function ScadaSchematicSimulation() {
   }
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-sky-200/90 shadow-xl shadow-sky-950/5 font-sans select-none text-slate-900">
-      {/* 1. SCADA Header / Control Deck */}
-      <div className="shrink-0 px-2.5 sm:px-4 py-1 sm:py-1.5 [@media(max-height:500px)]:py-0.5 bg-sky-50/70 border-b border-sky-100 flex flex-wrap items-center justify-between gap-1.5 sm:gap-3">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
+    <div className="w-full h-full flex-1 min-h-0 flex flex-col bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-sky-200/90 shadow-xl shadow-sky-950/5 font-sans select-none text-slate-900 mx-auto max-w-[calc((100vh-8px)*1.98)]">
+      {/* 1. Unified SCADA Header / Control Deck (with Nanneer Logo & Fullscreen) */}
+      <div className="shrink-0 px-2 sm:px-4 py-1 sm:py-1.5 [@media(max-height:500px)]:py-0.5 bg-sky-50/70 border-b border-sky-100 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+          <Image
+            src="/nanneer_consultancy_logo_transparent.png"
+            alt="Nanneer Consultancy"
+            width={110}
+            height={28}
+            className="h-5 sm:h-7 w-auto object-contain shrink-0"
+            priority
+          />
+          <div className="h-4 sm:h-6 w-px bg-sky-200 hidden sm:block shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+            <span className="relative flex h-2 w-2 sm:h-3 sm:w-3 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-emerald-500" />
+              <span className="relative inline-flex rounded-full h-2 w-2 sm:h-3 sm:w-3 bg-emerald-500" />
             </span>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-mono text-xs sm:text-sm [@media(max-height:500px)]:text-[11px] font-black tracking-wider uppercase text-sky-900">
-                  SCADA MIMIC · STP PROCESS SCHEMATIC
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <span className="font-mono text-[10px] min-[380px]:text-xs sm:text-sm [@media(max-height:500px)]:text-[11px] font-black tracking-wider uppercase text-sky-900 truncate">
+                  STP PROCESS SCHEMATIC
                 </span>
-                <span className="px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">
+                <span className="px-1 sm:px-1.5 py-0.2 rounded text-[8px] sm:text-[10px] font-mono bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold shrink-0">
                   ONLINE
                 </span>
               </div>
-              <span className="text-[11px] text-slate-500 font-mono [@media(max-height:500px)]:hidden">
+              <span className="text-[10px] text-slate-500 font-mono hidden md:block truncate">
                 System Tag: STP-NANNEER-PLANT-01 · MBBR Aeration &amp; Tertiary Media Polishing
               </span>
             </div>
           </div>
         </div>
 
-        {/* Live Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap [@media(max-height:500px)]:gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           <button
-            onClick={() => setControlMode((prev) => (prev === "AUTO" ? "MANUAL" : "AUTO"))}
-            className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-mono font-bold border transition-colors ${controlMode === "AUTO"
-              ? "bg-sky-100 text-sky-800 border-sky-300"
-              : "bg-amber-100 text-amber-800 border-amber-300"
-              }`}
+            onClick={toggleFullscreen}
+            id="fullscreenBtn"
+            title="Toggle Fullscreen (or press F)"
+            className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-sans text-[11px] sm:text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
-            <Sliders className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-            <span>MODE: {controlMode}</span>
-          </button>
-
-          <div className="flex items-center bg-white rounded-md p-0.5 border border-sky-200 shadow-xs">
-            {[1, 2, 5].map((speed) => (
-              <button
-                key={speed}
-                onClick={() => setSimSpeed(speed)}
-                className={`px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-mono rounded ${simSpeed === speed ? "bg-sky-600 text-white font-bold" : "text-slate-600 hover:text-slate-900"
-                  }`}
-              >
-                {speed}x
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={() => setIsPlaying(!isPlaying)}
-            className={`p-1 sm:p-1.5 rounded-md border text-xs font-medium transition-colors ${isPlaying
-              ? "bg-white border-slate-300 text-amber-700 hover:bg-slate-50"
-              : "bg-emerald-600 border-emerald-500 text-white hover:bg-emerald-700"
-              }`}
-          >
-            {isPlaying ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-          </button>
-
-          <button
-            onClick={() => {
-              setPsfSeconds(3 * 3600 + 20 * 60 + 24)
-              setAcfSeconds(3 * 3600 + 20 * 60 + 25)
-              setDo1(0.88)
-            }}
-            className="p-1 sm:p-1.5 rounded-md bg-white border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-xs"
-          >
-            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            {isFullscreen ? (
+              <Minimize2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" id="fullscreenIcon" />
+            ) : (
+              <Maximize2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" id="fullscreenIcon" />
+            )}
+            <span id="fullscreenText" className="hidden min-[380px]:inline">{isFullscreen ? "Exit" : "Fullscreen"}</span>
           </button>
         </div>
       </div>
 
       {/* 2. Main SCADA SVG Canvas (1200 x 780 viewbox space) */}
-      <div className="relative w-full flex-1 min-h-0 flex items-center justify-center bg-gradient-to-b from-white via-sky-50/25 to-white overflow-hidden">
+      <div className="relative w-full flex-1 min-h-0 flex items-center justify-center bg-gradient-to-b from-white via-sky-50/25 to-white overflow-x-auto overflow-y-hidden touch-pan-x">
         {/* Subtle Blueprint Dot Grid */}
         <div
           className="absolute inset-0 pointer-events-none opacity-35"
@@ -899,26 +900,26 @@ export function ScadaSchematicSimulation() {
           }}
         />
 
-        {/* Top-Right Partner Logos Badge Inside Schematic Canvas (Tiny 8px on Mobile S <375px, 10px on Mobile M/L >=375px, 20px on sm/md tablet, 28px on lg 1024px, 36px on xl 1440px) */}
-        <div className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 md:top-1.5 md:right-1.5 lg:top-2 lg:right-2 xl:top-3 xl:right-3 2xl:top-4 2xl:right-4 [@media(max-height:500px)]:top-1 [@media(max-height:500px)]:right-1.5 z-20 flex items-center gap-0.5 sm:gap-1.5 md:gap-1 lg:gap-1.5 xl:gap-2 2xl:gap-3 [@media(max-height:500px)]:gap-0.5 bg-white/95 backdrop-blur-xs p-0.5 min-[375px]:px-1 min-[375px]:py-0.5 sm:px-1.5 sm:py-0.5 md:px-1.5 md:py-0.5 lg:px-2 lg:py-1 xl:px-2.5 xl:py-1.5 2xl:px-3 2xl:py-2 [@media(max-height:500px)]:p-0.5 rounded-xs sm:rounded-md lg:rounded-lg xl:rounded-xl 2xl:rounded-2xl border border-sky-200/90 shadow-xs sm:shadow-md shadow-sky-950/10 pointer-events-auto">
-          <div className="relative h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-5 md:w-5 lg:h-7 lg:w-7 xl:h-9 xl:w-9 2xl:h-11 2xl:w-11 [@media(max-height:500px)]:h-2.5 [@media(max-height:500px)]:w-2.5 flex items-center justify-center">
+        {/* Top-Right Partner Logos Badge Inside Schematic Canvas (Compact and proportional) */}
+        <div className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 xl:top-2 xl:right-2 [@media(max-height:650px)]:top-1 [@media(max-height:650px)]:right-1 z-20 flex items-center gap-0.5 min-[375px]:gap-1 sm:gap-1.5 lg:gap-2 xl:gap-2.5 [@media(max-height:650px)]:gap-1 bg-white/95 backdrop-blur-xs p-0.5 min-[375px]:px-1 min-[375px]:py-0.5 sm:px-1.5 sm:py-0.5 lg:px-2 lg:py-1 xl:px-2.5 xl:py-1.5 [@media(max-height:650px)]:p-0.5 rounded-xs sm:rounded-md border border-sky-200/90 shadow-xs sm:shadow-md shadow-sky-950/10 pointer-events-auto">
+          <div className="relative h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-6 md:w-6 lg:h-7 lg:w-7 xl:h-8 xl:w-8 [@media(max-height:650px)]:h-5 [@media(max-height:650px)]:w-5 flex items-center justify-center">
             <Image
               src="/images/prestige-group-logo.png"
               alt="Prestige Group Logo"
               width={80}
               height={80}
-              className="h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-5 md:w-5 lg:h-7 lg:w-7 xl:h-9 xl:w-9 2xl:h-11 2xl:w-11 [@media(max-height:500px)]:h-2.5 [@media(max-height:500px)]:w-2.5 object-contain"
+              className="h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-6 md:w-6 lg:h-7 lg:w-7 xl:h-8 xl:w-8 [@media(max-height:650px)]:h-5 [@media(max-height:650px)]:w-5 object-contain"
               priority
             />
           </div>
-          <div className="h-1.5 min-[375px]:h-2 sm:h-3.5 md:h-3.5 lg:h-4.5 xl:h-6 2xl:h-8 [@media(max-height:500px)]:h-2 w-px bg-slate-200" aria-hidden="true" />
-          <div className="relative h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-5 md:w-5 lg:h-7 lg:w-7 xl:h-9 xl:w-9 2xl:h-11 2xl:w-11 [@media(max-height:500px)]:h-2.5 [@media(max-height:500px)]:w-2.5 flex items-center justify-center">
+          <div className="h-1.5 min-[375px]:h-2 sm:h-3.5 lg:h-4 xl:h-5 [@media(max-height:650px)]:h-3.5 w-px bg-slate-200" aria-hidden="true" />
+          <div className="relative h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-6 md:w-6 lg:h-7 lg:w-7 xl:h-8 xl:w-8 [@media(max-height:650px)]:h-5 [@media(max-height:650px)]:w-5 flex items-center justify-center">
             <Image
               src="/images/ppms-logo.jpg"
               alt="PPMS Logo"
               width={80}
               height={80}
-              className="h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-5 md:w-5 lg:h-7 lg:w-7 xl:h-9 xl:w-9 2xl:h-11 2xl:w-11 [@media(max-height:500px)]:h-2.5 [@media(max-height:500px)]:w-2.5 object-contain rounded-full"
+              className="h-2 w-2 min-[375px]:h-2.5 min-[375px]:w-2.5 sm:h-5 sm:w-5 md:h-6 md:w-6 lg:h-7 lg:w-7 xl:h-8 xl:w-8 [@media(max-height:650px)]:h-5 [@media(max-height:650px)]:w-5 object-contain rounded-full"
               priority
             />
           </div>
@@ -926,8 +927,8 @@ export function ScadaSchematicSimulation() {
 
         <svg
           viewBox="-65 0 1405 710"
-          className="w-full h-full max-h-full max-w-full block"
-          preserveAspectRatio="none"
+          className="w-full h-full max-h-full block shrink-0 min-w-[720px] sm:min-w-0"
+          preserveAspectRatio="xMidYMid meet"
         >
           <defs>
             {/* 1. Raw Sewage / Influent & Collection Tank Water (Dark Sludge Brown Influent) */}
@@ -2706,8 +2707,8 @@ export function ScadaSchematicSimulation() {
         </svg>
       </div>
 
-      {/* 2.5 Water Purification Progression Indicator (Fixed 40px single-line row on mobile) */}
-      <div className="shrink-0 px-2.5 sm:px-4 h-10 max-h-10 [@media(max-height:500px)]:hidden bg-gradient-to-r from-stone-100 via-sky-50 to-cyan-50 border-t border-sky-100 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono overflow-x-auto">
+      {/* 2.5 Water Purification Progression Indicator */}
+      <div className="shrink-0 px-2.5 sm:px-4 h-8 max-h-8 [@media(max-height:800px)]:h-7 [@media(max-height:800px)]:max-h-7 [@media(max-height:650px)]:hidden bg-gradient-to-r from-stone-100 via-sky-50 to-cyan-50 border-t border-sky-100 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono overflow-x-auto">
         <div className="shrink-0 flex items-center gap-1.5 font-bold text-slate-700 whitespace-nowrap">
           <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
           <span>PURIFICATION PROGRESSION:</span>
@@ -2741,48 +2742,48 @@ export function ScadaSchematicSimulation() {
       </div>
 
       {/* 3. SCADA Bottom Telemetry Bar */}
-      <div className="shrink-0 px-2 sm:px-4 py-1 [@media(max-height:500px)]:py-0.5 bg-sky-50/50 border-t border-sky-100 grid grid-cols-2 sm:grid-cols-3 [@media(max-height:500px)]:grid-cols-6 lg:grid-cols-6 gap-1 sm:gap-1.5 text-xs">
-        <div className="p-1 sm:p-1.5 [@media(max-height:500px)]:p-0.5 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
-          <span className="text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8px] text-slate-500 uppercase font-mono font-semibold truncate">Aeration DO1</span>
-          <span className="text-sm sm:text-base [@media(max-height:500px)]:text-[10px] font-bold text-sky-700 font-mono truncate">{do1.toFixed(2)} mg/L</span>
-          <span className="text-[9px] sm:text-[10px] [@media(max-height:500px)]:hidden text-emerald-600 font-medium truncate">Normal (0.5–2.0)</span>
+      <div className="shrink-0 px-2 sm:px-4 py-1 [@media(max-height:850px)]:py-0.5 bg-sky-50/50 border-t border-sky-100 flex sm:grid items-stretch sm:grid-cols-3 [@media(max-height:500px)]:grid-cols-6 lg:grid-cols-6 gap-1 sm:gap-1.5 text-xs overflow-x-auto sm:overflow-visible">
+        <div className="shrink-0 min-w-[125px] sm:min-w-0 p-1 sm:p-1.5 [@media(max-height:850px)]:p-1 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
+          <span className="text-[10px] sm:text-[11px] [@media(max-height:850px)]:text-[9px] text-slate-500 uppercase font-mono font-semibold truncate">Aeration DO1</span>
+          <span className="text-sm sm:text-base [@media(max-height:850px)]:text-xs font-bold text-sky-700 font-mono truncate">{do1.toFixed(2)} mg/L</span>
+          <span className="text-[9px] sm:text-[10px] [@media(max-height:850px)]:hidden text-emerald-600 font-medium truncate">Normal (0.5–2.0)</span>
         </div>
 
-        <div className="p-1 sm:p-1.5 [@media(max-height:500px)]:p-0.5 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
-          <span className="text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8px] text-slate-500 uppercase font-mono font-semibold truncate">Clarifier TSS</span>
-          <span className="text-sm sm:text-base [@media(max-height:500px)]:text-[10px] font-bold text-purple-700 font-mono truncate">{clarifierTss.toFixed(2)} mg/L</span>
-          <span className="text-[9px] sm:text-[10px] [@media(max-height:500px)]:hidden text-slate-500 truncate">Underflow OK</span>
+        <div className="shrink-0 min-w-[125px] sm:min-w-0 p-1 sm:p-1.5 [@media(max-height:850px)]:p-1 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
+          <span className="text-[10px] sm:text-[11px] [@media(max-height:850px)]:text-[9px] text-slate-500 uppercase font-mono font-semibold truncate">Clarifier TSS</span>
+          <span className="text-sm sm:text-base [@media(max-height:850px)]:text-xs font-bold text-purple-700 font-mono truncate">{clarifierTss.toFixed(2)} mg/L</span>
+          <span className="text-[9px] sm:text-[10px] [@media(max-height:850px)]:hidden text-slate-500 truncate">Underflow OK</span>
         </div>
 
-        <div className="p-1 sm:p-1.5 [@media(max-height:500px)]:p-0.5 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
-          <span className="text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8px] text-slate-500 uppercase font-mono font-semibold truncate">PSF Differential</span>
-          <span className="text-sm sm:text-base [@media(max-height:500px)]:text-[10px] font-bold text-emerald-700 font-mono truncate">
+        <div className="shrink-0 min-w-[125px] sm:min-w-0 p-1 sm:p-1.5 [@media(max-height:850px)]:p-1 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
+          <span className="text-[10px] sm:text-[11px] [@media(max-height:850px)]:text-[9px] text-slate-500 uppercase font-mono font-semibold truncate">PSF Differential</span>
+          <span className="text-sm sm:text-base [@media(max-height:850px)]:text-xs font-bold text-emerald-700 font-mono truncate">
             {(inletPressure - outletPressure).toFixed(2)} Bar
           </span>
-          <span className="text-[9px] sm:text-[10px] [@media(max-height:500px)]:hidden text-slate-500 truncate">In: {inletPressure} · Out: {outletPressure}</span>
+          <span className="text-[9px] sm:text-[10px] [@media(max-height:850px)]:hidden text-slate-500 truncate">In: {inletPressure} · Out: {outletPressure}</span>
         </div>
 
-        <div className="p-1 sm:p-1.5 [@media(max-height:500px)]:p-0.5 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
-          <span className="text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8px] text-slate-500 uppercase font-mono font-semibold truncate">PSF Service</span>
-          <span className="text-sm sm:text-base [@media(max-height:500px)]:text-[10px] font-bold text-emerald-700 font-mono truncate">{formatTime(psfSeconds)}</span>
-          <span className="text-[9px] sm:text-[10px] [@media(max-height:500px)]:hidden text-slate-500 truncate">Backwash in 20h</span>
+        <div className="shrink-0 min-w-[125px] sm:min-w-0 p-1 sm:p-1.5 [@media(max-height:850px)]:p-1 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
+          <span className="text-[10px] sm:text-[11px] [@media(max-height:850px)]:text-[9px] text-slate-500 uppercase font-mono font-semibold truncate">PSF Service</span>
+          <span className="text-sm sm:text-base [@media(max-height:850px)]:text-xs font-bold text-emerald-700 font-mono truncate">{formatTime(psfSeconds)}</span>
+          <span className="text-[9px] sm:text-[10px] [@media(max-height:850px)]:hidden text-slate-500 truncate">Backwash in 20h</span>
         </div>
 
-        <div className="p-1 sm:p-1.5 [@media(max-height:500px)]:p-0.5 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
-          <span className="text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8px] text-slate-500 uppercase font-mono font-semibold truncate">ACF Service</span>
-          <span className="text-sm sm:text-base [@media(max-height:500px)]:text-[10px] font-bold text-emerald-700 font-mono truncate">{formatTime(acfSeconds)}</span>
-          <span className="text-[9px] sm:text-[10px] [@media(max-height:500px)]:hidden text-slate-500 truncate">Adsorption active</span>
+        <div className="shrink-0 min-w-[125px] sm:min-w-0 p-1 sm:p-1.5 [@media(max-height:850px)]:p-1 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
+          <span className="text-[10px] sm:text-[11px] [@media(max-height:850px)]:text-[9px] text-slate-500 uppercase font-mono font-semibold truncate">ACF Service</span>
+          <span className="text-sm sm:text-base [@media(max-height:850px)]:text-xs font-bold text-emerald-700 font-mono truncate">{formatTime(acfSeconds)}</span>
+          <span className="text-[9px] sm:text-[10px] [@media(max-height:850px)]:hidden text-slate-500 truncate">Adsorption active</span>
         </div>
 
-        <div className="p-1 sm:p-1.5 [@media(max-height:500px)]:p-0.5 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
-          <span className="text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8px] text-slate-500 uppercase font-mono font-semibold truncate">Softener Hardness</span>
-          <span className="text-sm sm:text-base [@media(max-height:500px)]:text-[10px] font-bold text-emerald-700 font-mono truncate">{softwaterHardness.toFixed(2)} mg/L</span>
-          <span className="text-[9px] sm:text-[10px] [@media(max-height:500px)]:hidden text-emerald-600 font-medium truncate">Zero Hardness</span>
+        <div className="shrink-0 min-w-[125px] sm:min-w-0 p-1 sm:p-1.5 [@media(max-height:850px)]:p-1 rounded-md sm:rounded-lg bg-white border border-sky-100 shadow-xs flex flex-col justify-center">
+          <span className="text-[10px] sm:text-[11px] [@media(max-height:850px)]:text-[9px] text-slate-500 uppercase font-mono font-semibold truncate">Softener Hardness</span>
+          <span className="text-sm sm:text-base [@media(max-height:850px)]:text-xs font-bold text-emerald-700 font-mono truncate">{softwaterHardness.toFixed(2)} mg/L</span>
+          <span className="text-[9px] sm:text-[10px] [@media(max-height:850px)]:hidden text-emerald-600 font-medium truncate">Zero Hardness</span>
         </div>
       </div>
 
       {/* 4. Asset Inspector Bar */}
-      <div className="shrink-0 px-2 sm:px-4 py-0.5 sm:py-1 [@media(max-height:500px)]:py-0.5 bg-slate-50 border-t border-sky-100 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-1 sm:gap-2">
+      <div className="shrink-0 px-2 sm:px-4 py-0.5 [@media(max-height:800px)]:hidden bg-slate-50 border-t border-sky-100 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-1 sm:gap-2">
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap text-[10px] sm:text-[11px] [@media(max-height:500px)]:text-[8.5px] font-mono">
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 [@media(max-height:500px)]:w-2 [@media(max-height:500px)]:h-2 rounded-full bg-emerald-500 inline-block" />

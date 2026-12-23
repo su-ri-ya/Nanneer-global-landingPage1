@@ -95,7 +95,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-navy-950/35 backdrop-blur-md"
           />
 
           {/* Modal Container */}
@@ -104,22 +104,22 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative w-full max-w-lg bg-white text-slate-800 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto z-10 max-h-[92vh] flex flex-col"
+            className="relative z-10 my-auto flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-tile border border-navy-900/10 bg-white text-slate-800 shadow-float"
           >
             {/* Header: Executive Deep Navy */}
-            <div className="bg-gradient-to-r from-[#0B2545] via-[#0F2E47] to-[#143B5C] text-white p-4 sm:p-6 flex items-start justify-between border-b border-white/10 relative shrink-0">
+            <div className="relative flex shrink-0 items-start justify-between border-b border-navy-900/10 bg-ice-50 p-4 text-navy-900 sm:p-6">
               <div className="flex items-start gap-3 sm:gap-3.5">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-sky-200 shrink-0 shadow-inner mt-0.5">
-                  <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-sky-200/70 flex items-center justify-center text-sky-700 shrink-0 shadow-soft mt-0.5">
+                  <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 border border-sky-200 text-sky-700 uppercase tracking-wider">
                       <Lock className="w-2.5 h-2.5" />
                       Confidential Sample
                     </span>
                   </div>
-                  <h3 className="font-display text-base sm:text-xl font-bold text-white tracking-tight leading-snug">
+                  <h3 className="font-display text-base sm:text-xl font-bold text-navy-900 tracking-tight leading-snug">
                     Request Sample Performance Report
                   </h3>
                 </div>
@@ -129,7 +129,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition shrink-0 ml-2 cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-ice-100 transition shrink-0 ml-2 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -245,7 +245,7 @@ export function ReportModal({ isOpen, onClose }: ReportModalProps) {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full py-3 rounded-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 disabled:opacity-75 disabled:cursor-not-allowed text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-md shadow-sky-600/25 hover:shadow-sky-600/40 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                        className="w-full py-3 rounded-full bg-sky-700 hover:bg-sky-600 disabled:opacity-75 disabled:cursor-not-allowed text-white font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-md shadow-sky-600/25 hover:shadow-sky-600/40 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                       >
                         {isSubmitting ? (
                           <>

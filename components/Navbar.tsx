@@ -20,13 +20,13 @@ export function Navbar() {
   const updateActiveSection = () => {
     const sectionIds = NAV_ITEMS.map((item) => item.id)
     const mainEl = document.querySelector("main")
-    const isDesktopMainScroller =
-      Boolean(mainEl && window.innerWidth >= 1024 && mainEl.scrollHeight > mainEl.clientHeight)
+    const isDesktopMainScroller = Boolean(
+      mainEl && window.innerWidth >= 1024 && mainEl.scrollHeight > mainEl.clientHeight
+    )
 
     const scrollY = isDesktopMainScroller && mainEl ? mainEl.scrollTop : window.scrollY
     setScrolled(scrollY > 20)
 
-    // Check if user has reached bottom of the page
     let isBottom = false
     if (isDesktopMainScroller && mainEl) {
       isBottom = mainEl.scrollTop + mainEl.clientHeight >= mainEl.scrollHeight - 60
@@ -40,8 +40,7 @@ export function Navbar() {
       return
     }
 
-    // Determine which section currently occupies the largest vertical slice of the viewport
-    const navOffset = 70
+    const navOffset = 96
     const viewportHeight = window.innerHeight
     let bestSection = sectionIds[0]
     let maxVisibleHeight = -1
@@ -81,15 +80,12 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true })
     updateActiveSection()
 
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-    }
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden"
-      // Immediately calculate the active section when drawer opens
       updateActiveSection()
     } else {
       document.body.style.overflow = ""
@@ -104,7 +100,6 @@ export function Navbar() {
     setActiveSection(targetId)
     setMobileMenuOpen(false)
 
-    // Ensure body scroll is unlocked before executing scrollIntoView
     setTimeout(() => {
       const targetElement = document.getElementById(targetId)
       if (targetElement) {
@@ -116,120 +111,116 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-sm shadow-sky-900/5 border-b border-sky-100 py-1.5 sm:py-2"
-            : "bg-white/90 backdrop-blur-xs border-b border-slate-100 py-1.5 sm:py-2.5"
-        }`}
-      >
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-8 flex items-center justify-between">
-          {/* Left: Enriched & Enlarged Brand Logo */}
-          <div className="flex-1 flex justify-start items-center">
-            <Link href="/" className="flex items-center group" aria-label="Home">
-              <div
-                className="relative h-9 w-28 sm:h-12 sm:w-40 md:h-14 md:w-48 transition-transform duration-300 group-hover:scale-102"
-                style={{ maxWidth: "192px", maxHeight: "56px" }}
-              >
+      <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-5">
+        <div className="mx-auto w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-[1280px]">
+          <div
+            className={`relative flex items-center justify-between gap-3 rounded-full border px-2.5 py-2 backdrop-blur-xl transition-all duration-500 sm:px-3 ${
+              scrolled
+                ? "border-navy-900/10 bg-white/95 shadow-[0_20px_60px_-24px_rgba(11,37,69,0.35)]"
+                : "border-white/80 bg-white/90 shadow-soft"
+            }`}
+          >
+            {/* Brand */}
+            <Link
+              href="/"
+              className="flex shrink-0 items-center transition-transform duration-300 hover:scale-[1.03]"
+              aria-label="Home"
+            >
+              <span className="relative h-7 w-24 sm:h-9 sm:w-32 md:h-10 md:w-40">
                 <Image
                   src="/logo.png"
                   alt="Nanneer Consultancy Logo"
                   fill
                   priority
-                  sizes="(max-width: 640px) 112px, (max-width: 768px) 160px, 192px"
+                  sizes="(max-width: 640px) 96px, (max-width: 768px) 128px, 160px"
                   className="object-contain object-left"
-                  style={{ maxWidth: "100%", maxHeight: "100%" }}
                 />
-              </div>
+              </span>
             </Link>
-          </div>
 
-          {/* Center: Centered Navigation Links with Active Highlighting */}
-          <nav className="hidden md:flex items-center justify-center gap-6 lg:gap-8 text-[14px] lg:text-[15px] font-semibold">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative py-1 transition-colors duration-200 ${
-                    isActive
-                      ? "text-sky-600 font-bold after:w-full"
-                      : "text-slate-700 hover:text-sky-600 after:w-0 hover:after:w-full"
-                  } after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-sky-500 after:transition-all after:duration-300`}
-                >
-                  {item.label}
-                </a>
-              )
-            })}
-          </nav>
-
-          {/* Right: CTA Button & Mobile Trigger */}
-          <div className="flex-1 flex justify-end items-center gap-2 sm:gap-3">
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "contact")}
-              className="hidden sm:inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition-all duration-200 shadow-md shadow-sky-600/20 hover:shadow-sky-600/35 hover:-translate-y-0.5 active:translate-y-0 group"
+            {/* Centre navigation */}
+            <nav
+              aria-label="Primary"
+              className="hidden items-center gap-1 md:flex"
             >
-              <span>Discuss Your STP</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`relative rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-300 lg:text-sm ${
+                      isActive
+                        ? "bg-ice-100 text-sky-700"
+                        : "text-navy-800/70 hover:bg-ice-50 hover:text-navy-900"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
+            </nav>
 
-            {/* Mobile menu trigger */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden p-2 rounded-xl text-slate-700 hover:text-sky-600 hover:bg-sky-50 transition"
-              aria-label="Open navigation menu"
-            >
-              <Menu className="w-6 h-6" />
-            </button>
+            {/* CTA + mobile trigger */}
+            <div className="flex shrink-0 items-center gap-2">
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, "contact")}
+                className="hidden items-center gap-2 rounded-full bg-sky-700 px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_30px_-12px_rgba(14,165,233,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-600 sm:inline-flex lg:px-5"
+              >
+                <span>Discuss Your STP</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-navy-900 transition hover:bg-ice-100 md:hidden"
+                aria-label="Open navigation menu"
+              >
+                <Menu className="h-5 w-5" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Backdrop for Mobile Sidebar Drawer - Placed outside <header> for true full-screen overlay */}
+      {/* Mobile drawer backdrop */}
       <div
-        className={`fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 z-[60] bg-navy-950/30 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileMenuOpen(false)}
         aria-hidden="true"
       />
 
-      {/* Mobile Slide-out Sidebar Drawer (Slides smoothly from Right, full screen height) */}
+      {/* Mobile drawer */}
       <aside
-        className={`fixed inset-y-0 right-0 h-dvh w-[280px] sm:w-[320px] max-w-[85vw] bg-white z-50 shadow-2xl flex flex-col justify-between transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-y-0 right-0 z-[61] flex h-dvh w-[300px] max-w-[86vw] flex-col justify-between bg-white text-navy-900 shadow-float transition-transform duration-300 ease-out md:hidden ${
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
         aria-label="Mobile navigation"
       >
-        {/* Drawer Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
-          <div className="relative h-8 w-28 sm:h-9 sm:w-32">
-            <Image
-              src="/logo.png"
-              alt="Nanneer Consultancy Logo"
-              fill
-              className="object-contain object-left"
-            />
+        <div className="flex items-center justify-between border-b border-navy-900/10 p-5">
+          <div className="flex items-center">
+            <div className="relative h-8 w-28">
+              <Image src="/logo.png" alt="Nanneer Consultancy Logo" fill className="object-contain object-left" />
+            </div>
           </div>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-navy-900/60 transition hover:bg-ice-100 hover:text-navy-900"
             aria-label="Close navigation menu"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Drawer Nav links with clear Active Section Highlighter */}
-        <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-5 space-y-2 bg-white">
-          <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Current Sections
-          </div>
+        <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6" aria-label="Mobile">
+          <p className="mono-label px-3 pb-2 text-[10px] text-navy-900/40">Current Sections</p>
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -237,36 +228,30 @@ export function Navbar() {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.id)}
-                className={`group flex items-center justify-between px-3.5 py-3 rounded-xl text-sm transition-all duration-200 ${
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm transition-all duration-200 ${
                   isActive
-                    ? "bg-sky-50 text-sky-700 font-bold border-l-4 border-sky-600 shadow-xs"
-                    : "text-slate-600 font-medium hover:text-sky-600 hover:bg-slate-50 border-l-4 border-transparent"
+                    ? "border-sky-500/25 bg-ice-100 font-bold text-sky-700"
+                    : "border-navy-900/10 text-navy-800/70 hover:border-sky-300 hover:bg-ice-50"
                 }`}
               >
                 <span>{item.label}</span>
-                <ArrowRight
-                  className={`w-4 h-4 transition-all duration-200 ${
-                    isActive
-                      ? "text-sky-600 opacity-100"
-                      : "text-slate-300 opacity-0 group-hover:opacity-100"
-                  }`}
-                />
+                <ArrowRight className={`h-4 w-4 transition ${isActive ? "text-sky-700 opacity-100" : "opacity-0"}`} />
               </a>
             )
           })}
-        </div>
+        </nav>
 
-        {/* Drawer Footer CTA */}
-        <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50 shrink-0 space-y-3">
+        <div className="space-y-3 border-t border-navy-900/10 bg-ice-50/60 p-5">
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, "contact")}
-            className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md shadow-sky-600/20 active:scale-[0.99] transition"
+            className="flex items-center justify-center gap-2 rounded-full bg-sky-700 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-sky-600 active:scale-[0.99]"
           >
             <span>Discuss Your STP</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="h-4 w-4" />
           </a>
-          <p className="text-center text-[10.5px] sm:text-[11px] text-slate-400">
+          <p className="mono-label text-center text-[10px] text-navy-900/40">
             Zero Capex • Guaranteed Compliance
           </p>
         </div>

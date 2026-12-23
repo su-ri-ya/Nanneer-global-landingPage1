@@ -2,10 +2,11 @@
 
 import React, { useState } from "react"
 import { Navbar } from "@/components/Navbar"
-import { HeroSection } from "@/components/HeroSection"
-import { SolutionSection } from "@/components/SolutionSection"
-import { PerformanceSection } from "@/components/PerformanceSection"
-import { AssessmentContactSection } from "@/components/AssessmentContactSection"
+import { Hero } from "@/components/Hero"
+import { ProblemTimeline } from "@/components/custom/ProblemTimeline"
+import { FlowJourney } from "@/components/custom/FlowJourney"
+import { PerformanceReport } from "@/components/PerformanceReport"
+import { ContactForm } from "@/components/ContactForm"
 import { ReportModal } from "@/components/ReportModal"
 import { Footer } from "@/components/Footer"
 
@@ -13,32 +14,29 @@ export default function Draft3HomePage() {
   const [reportModalOpen, setReportModalOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-sky-200 selection:text-sky-950 font-body">
-      {/* 1. Fixed / Sticky Top Navbar */}
+    <div className="min-h-screen bg-white text-navy-900 selection:bg-sky-200 selection:text-navy-950 font-body">
       <Navbar />
 
-      <main className="divide-y divide-sky-100/80 scroll-smooth">
-        {/* Screen 1: Hero & 4 Headache Cards */}
-        <HeroSection onOpenReportModal={() => setReportModalOpen(true)} />
+      <main className="w-full">
+        {/* Screen 1: Dark hero + connected problem strip (#why-nanneer) */}
+        <Hero onOpenReportModal={() => setReportModalOpen(true)} />
 
-        {/* Screen 2: The Solution - 3 Modules */}
-        <SolutionSection />
+        {/* Screen 2: Managing an STP should not be a daily headache */}
+        <ProblemTimeline />
 
-        {/* Screen 3: Performance Targets & Monthly Report Card */}
-        <PerformanceSection onOpenReportModal={() => setReportModalOpen(true)} />
+        {/* Screen 3: The solution — connected treatment journey (#our-approach) */}
+        <FlowJourney />
 
-        {/* Screen 4: Assessment & Contact Form */}
-        <AssessmentContactSection />
+        {/* Screen 3: Performance control room + report viewer (#performance) */}
+        <PerformanceReport onOpenReportModal={() => setReportModalOpen(true)} />
 
-        {/* Footer */}
+        {/* Screen 4: Assessment & contact (#contact) */}
+        <ContactForm />
+
         <Footer />
       </main>
 
-      {/* Interactive Monthly Report Modal */}
-      <ReportModal
-        isOpen={reportModalOpen}
-        onClose={() => setReportModalOpen(false)}
-      />
+      <ReportModal isOpen={reportModalOpen} onClose={() => setReportModalOpen(false)} />
     </div>
   )
 }

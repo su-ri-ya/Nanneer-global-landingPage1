@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -6,103 +6,141 @@
 @source "../app/**/*.{js,ts,jsx,tsx}";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant roomy (@media (min-width: 1200px) and (min-height: 700px));
+
+/* ============================================================
+   DESIGN TOKENS — light, precise, "Nanneer Global" family feel
+   ============================================================ */
+@theme {
+  --color-navy-950: #05172E;
+  --color-navy-900: #0B2545;
+  --color-navy-800: #103257;
+  --color-navy-700: #17456F;
+  --color-navy-600: #225B8C;
+
+  --color-ice-50: #F6FAFE;
+  --color-ice-100: #EBF4FC;
+  --color-ice-200: #D9EBF8;
+
+  --color-live-400: #34D399;
+  --color-live-500: #10B981;
+  --color-live-600: #059669;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono-data: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-tile: 1.5rem;
+  --radius-panel: 1.25rem;
+  --radius-control: 0.9rem;
+
+  --shadow-soft: 0 12px 32px -18px rgba(11, 37, 69, 0.22);
+  --shadow-float: 0 28px 70px -30px rgba(11, 37, 69, 0.28);
+}
 
 :root {
-  /* Light Blue & Pure White Architecture */
   --canvas-main: #FFFFFF;
-  --canvas-ice: #F0F9FF;
+  --canvas-ice: #F6FAFE;
   --surface-card: #FFFFFF;
-  --surface-elevated: #F8FAFC;
-  --hairline-sky: rgba(14, 165, 233, 0.2);
-  --hairline-border: rgba(226, 232, 240, 0.9);
-  
-  --sky-primary: #0284C7;
-  --sky-vibrant: #0EA5E9;
-  --sky-soft: #38BDF8;
-  --sky-tint: #E0F2FE;
-  --sky-ice: #F0F9FF;
-  
-  --emerald-compliance: #059669;
-  --emerald-glow: rgba(5, 150, 105, 0.15);
-  
-  --text-navy: #0B2545;
-  --text-slate: #1E293B;
-  --text-muted: #475569;
-  --text-dim: #64748B;
-  
-  --font-display: 'Space Grotesk', -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --surface-elevated: #F7FAFD;
+  --hairline-light: rgba(11, 37, 69, 0.10);
+  --text-muted: #64748B;
+  --text-dim: #7C8DA3;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-body);
   background-color: var(--canvas-main);
-  color: var(--text-navy);
+  color: var(--color-navy-900);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background-color: var(--canvas-main);
-  color: var(--text-navy);
+  color: var(--color-navy-900);
   overflow-x: hidden;
   margin: 0;
   padding: 0;
 }
 
-/* Subtle Sky Grid Layer */
+::selection {
+  background: #BAE6FD;
+  color: #0B2545;
+}
+
+:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 3px;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+/* ------------------------------------------------------------
+   Surfaces — faint constellation lines, not a heavy grid
+   ------------------------------------------------------------ */
+.network-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(14, 165, 233, 0.20) 1px, transparent 0),
+    linear-gradient(120deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+    linear-gradient(58deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px, 190px 190px, 240px 240px;
+}
+
 .blueprint-grid {
-  background-image: 
-    linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(14, 165, 233, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Pristine Sky/White Cards */
-.blueprint-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(14, 165, 233, 0.18);
-  box-shadow: 0 4px 20px -2px rgba(14, 165, 233, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.glass-light {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
-.blueprint-card:hover {
-  border-color: rgba(14, 165, 233, 0.4);
-  box-shadow: 0 12px 30px -5px rgba(14, 165, 233, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
-  transform: translateY(-2px);
-}
-
-/* Display typography helper */
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono-data {
-  font-family: var(--font-mono);
+.mono-label {
+  font-family: var(--font-mono-data);
   font-feature-settings: "tnum" 1, "zero" 1;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
-/* Custom scrollbar in crisp light blue */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #F6FAFE;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 165, 233, 0.35);
+  background: rgba(14, 165, 233, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 165, 233, 0.65);
+  background: rgba(14, 165, 233, 0.55);
 }
 
-/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
