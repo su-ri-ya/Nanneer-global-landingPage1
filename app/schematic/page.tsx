@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react"
 
 export default function SchematicPage() {
   return (
-    <div className="h-screen max-h-screen bg-slate-50 flex flex-col p-1 sm:p-2 [@media(max-height:500px)]:p-0.5 overflow-hidden font-sans selection:bg-sky-200 selection:text-sky-950">
+    <div className="h-screen max-h-screen bg-slate-50 flex flex-col p-0.5 sm:p-1 [@media(max-height:500px)]:p-0.5 overflow-hidden font-sans selection:bg-sky-200 selection:text-sky-950">
       <div className="w-full mb-1 [@media(max-height:500px)]:mb-0.5 shrink-0 flex items-center justify-between">
         <Link
           href="/"
@@ -18,7 +18,7 @@ export default function SchematicPage() {
         </Link>
       </div>
 
-      <main className="w-full flex-1 min-h-0 flex flex-col">
+      <main className="w-full flex-1 min-h-0 flex flex-col items-center justify-center">
         <ScadaSchematicSimulation />
       </main>
     </div>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- Architectural Building Facade & Glass Gradients (Light Theme) -->
+    <linearGradient id="buildingFacadeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+      <stop offset="25%" stop-color="#F0F9FF" stop-opacity="0.82" />
+      <stop offset="70%" stop-color="#E0F2FE" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="buildingGlassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.90" />
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="metalRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#E2E8F0" />
+      <stop offset="70%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+
+    <linearGradient id="specularSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="ssNozzleGradH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="35%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <linearGradient id="ssNozzleGradV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="35%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Master Facility Building Structure (Top Half: Floors 4-6 + Rooftop & Penthouse) -->
+  <g id="facility-building-top">
+    <!-- 1. Main Architectural Skyscraper Body (Flush at y=200 bottom seam) -->
+    <path d="M 56 34 L 144 34 L 144 200 L 56 200 Z" fill="url(#buildingFacadeGrad)" stroke="#38BDF8" stroke-width="1.2" />
+
+    <!-- 2. Rooftop Parapet, Terrace & Perimeter Safety Railing -->
+    <rect x="52" y="28" width="96" height="6.5" rx="1.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+    <line x1="56" y1="25.5" x2="144" y2="25.5" stroke="#38BDF8" stroke-width="0.9" stroke-dasharray="3 1.5" opacity="0.85" />
+
+    <!-- Rooftop HVAC Mechanical Penthouse -->
+    <rect x="66" y="18" width="32" height="10" rx="1.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8" />
+    <line x1="70" y1="21.5" x2="94" y2="21.5" stroke="#94A3B8" stroke-width="0.7" opacity="0.8" />
+    <line x1="70" y1="24.5" x2="94" y2="24.5" stroke="#94A3B8" stroke-width="0.7" opacity="0.8" />
+
+    <!-- Telecommunications Mast & Active Aviation Warning Beacon -->
+    <line x1="128" y1="28" x2="128" y2="10" stroke="#64748B" stroke-width="1.4" />
+    <circle cx="128" cy="10" r="2.4" fill="#0284C7">
+      <animate attributeName="opacity" values="1; 0.2; 1" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- 3. Upper Floors (Floors 6, 5, 4, 3-Upper) with Panoramic Glass Window Bays -->
+    <!-- Floor 6 -->
+    <rect x="61" y="38" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="38" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="38" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <line x1="72" y1="38" x2="72" y2="51" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="100" y1="38" x2="100" y2="51" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="128" y1="38" x2="128" y2="51" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="56" y1="56" x2="144" y2="56" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- Floor 5 -->
+    <rect x="61" y="62" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="62" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="62" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <line x1="72" y1="62" x2="72" y2="75" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="100" y1="62" x2="100" y2="75" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="128" y1="62" x2="128" y2="75" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="56" y1="80" x2="144" y2="80" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- Floor 4 -->
+    <rect x="61" y="86" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="86" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="86" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <line x1="72" y1="86" x2="72" y2="99" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="100" y1="86" x2="100" y2="99" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="128" y1="86" x2="128" y2="99" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="56" y1="104" x2="144" y2="104" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- Floor 3 (Upper half) -->
+    <rect x="61" y="110" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="110" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="110" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <line x1="72" y1="110" x2="72" y2="123" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="100" y1="110" x2="100" y2="123" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="128" y1="110" x2="128" y2="123" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="56" y1="128" x2="144" y2="128" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- Floor 3 (Mid-Span) -->
+    <rect x="61" y="134" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="134" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="134" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <line x1="72" y1="134" x2="72" y2="147" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="100" y1="134" x2="100" y2="147" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="128" y1="134" x2="128" y2="147" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="56" y1="152" x2="144" y2="152" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- Floor 3 (Lower Transition) -->
+    <rect x="61" y="158" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="158" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="158" width="22" height="13" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <line x1="72" y1="158" x2="72" y2="171" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="100" y1="158" x2="100" y2="171" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="128" y1="158" x2="128" y2="171" stroke="#0284C7" stroke-width="0.5" opacity="0.35" />
+    <line x1="56" y1="176" x2="144" y2="176" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <!-- Floor 3 (Border Seam Bays) -->
+    <rect x="61" y="182" width="22" height="14" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="89" y="182" width="22" height="14" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+    <rect x="117" y="182" width="22" height="14" rx="1" fill="url(#buildingGlassGrad)" stroke="#38BDF8" stroke-width="0.6" />
+
+    <!-- 4. Specular Sheen Glare Reflection -->
+    <rect x="58" y="34" width="13" height="166" fill="url(#specularSheen)" opacity="0.65" pointer-events="none" />
+
+    <!-- 5. Seam Divider Line at Bottom (Matches Top Edge of Lower Unit) -->
+    <line x1="56" y1="200" x2="144" y2="200" stroke="#0284C7" stroke-width="1.4" opacity="0.8" />
+
+    <!-- 6. Precision SCADA Identification Badge -->
+    <g transform="translate(100, 7)">
+      <rect x="-30" y="-6" width="60" height="13" rx="3" fill="#FFFFFF" fill-opacity="0.95" stroke="#0284C7" stroke-width="0.9" />
+      <circle cx="-23" cy="0.5" r="1.8" fill="#16A34A">
+        <animate attributeName="opacity" values="1; 0.3; 1" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="3" y="-1.5" fill="#0369A1" font-size="4.2" font-weight="bold" text-anchor="middle" font-family="monospace">FACILITY SOURCE</text>
+      <text x="3" y="3.5" fill="#64748B" font-size="3.2" font-weight="bold" text-anchor="middle" font-family="monospace">RESIDENTIAL TOWER</text>
+    </g>
+  </g>
+</svg>
