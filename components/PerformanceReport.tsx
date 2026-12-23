@@ -21,19 +21,19 @@ const allSheets: LightboxSheet[] = [
     title: "Water Consumption SPC Control Charts",
     subtitle: "30-Day Limits (UCL / LCL Bands) & Daily Anomaly Flags",
     docCategory: "Monthly Water Consumption Audit",
-    image: "/images/reports/sample_water_consumption_spc.svg",
+    image: "/images/reports/water_consumption_spc_p3.webp",
     finding:
-      "Daily flowmeter readings are plotted against control limits, so unusual consumption is flagged in red and can be investigated instead of going unnoticed.",
+      "Daily EMF flowmeter readings are plotted against control limits, so unusual consumption is flagged in red and can be investigated instead of going unnoticed.",
   },
   {
     id: "mbbr-stability",
     pageBadge: "PAGE 11",
     title: "MBBR Inlet Process Stability Analysis",
-    subtitle: "Coefficient of Variation (CV = 14.3%) & Statistical Dispersion",
+    subtitle: "Coefficient of Variation (CV = 49.21%) & Statistical Dispersion",
     docCategory: "Biological Process Audit",
-    image: "/images/reports/sample_inlet_flow_stability.svg",
+    image: "/images/reports/water_consumption_stability_p11.webp",
     finding:
-      "In this sample month the inlet flow CV is 14.3%, rated Stable. Tracking it every month shows early when flow balancing needs attention.",
+      "Inlet flow varied widely this month (CV 49.21%, rated High Variability). Reporting it openly shows where flow balancing needs attention.",
   },
   {
     id: "tank-levels",
@@ -41,7 +41,7 @@ const allSheets: LightboxSheet[] = [
     title: "Tank Level Control Charts & Breach Analytics",
     subtitle: "Continuous Volume Limits across Treated, Collection & Soft Water Tanks",
     docCategory: "Tank Volume & Level Audit",
-    image: "/images/reports/sample_tank_level_control_charts.svg",
+    image: "/images/reports/tank_level_control_charts_p2.webp",
     finding:
       "Daily levels for the treated, collection and soft water tanks are tracked against upper and lower limits, and breaches are marked so they can be followed up.",
   },
@@ -49,11 +49,11 @@ const allSheets: LightboxSheet[] = [
     id: "tank-stability",
     pageBadge: "PAGE 05",
     title: "Treated Water Tank Process Stability Analysis",
-    subtitle: "Coefficient of Variation (CV = 9.9%) & Daily Level Zones",
+    subtitle: "Coefficient of Variation (CV = 29.04%) & Daily Level Zones",
     docCategory: "Water Availability Audit",
-    image: "/images/reports/sample_treated_tank_stability.svg",
+    image: "/images/reports/tank_level_stability_p5.webp",
     finding:
-      "In this sample month the treated water level stays within ±2σ on 29 of 30 days, and the outlier day is clearly marked for follow-up.",
+      "Treated water level stayed within ±2σ on 30 of 31 days (96.77%). Overall variation was rated Moderate, with the outlier day clearly identified.",
   },
 ]
 
@@ -120,7 +120,7 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
   return (
     <section
       id="performance"
-      className="relative w-full overflow-hidden bg-white py-24 sm:py-28 lg:pb-10 roomy:h-screen roomy:min-h-[720px] roomy:pb-8 roomy:pt-20"
+      className="relative w-full overflow-clip bg-white py-24 sm:py-28 lg:pb-10 roomy:h-screen roomy:min-h-[720px] roomy:pb-8 roomy:pt-20"
     >
       <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-sky-100/70 blur-[120px]" aria-hidden="true" />
@@ -216,10 +216,10 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                   </span>
                   <div>
                     <h3 className="font-display text-[13px] font-bold tracking-tight text-navy-900 sm:text-sm">
-                      Sample STP Performance Report
+                      STP Performance Report
                     </h3>
                     <p className="text-[11px] text-slate-600">
-                      Illustrative data in our monthly report format
+                      Pages from our monthly plant reports
                     </p>
                   </div>
                 </div>
@@ -242,18 +242,19 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                     <ChartCard
                       title="Water Consumption SPC"
                       badge="LIMIT CONTROL"
-                      image="/images/reports/sample_water_consumption_spc.svg"
-                      alt="Sample water consumption control charts"
-                      footerLeft="Filter Feed, Flushing & Gardening"
+                      image="/images/reports/water_consumption_spc_p3.webp"
+                      alt="Water consumption control charts"
+                      footerLeft="Filter Feed, SBR & Flushing Lines"
                       footerRight="UCL / LCL Bands"
                       onZoom={() => setZoomedPageIdx(0)}
                     />
                     <ChartCard
                       title="MBBR Process Stability"
-                      badge="CV: 14.3%"
-                      image="/images/reports/sample_inlet_flow_stability.svg"
-                      alt="Sample MBBR inlet flow stability report"
-                      footerLeft="Mean 146.1 KL • Std Dev 20.9 KL"
+                      badge="CV: 49.21%"
+                      badgeTone="amber"
+                      image="/images/reports/water_consumption_stability_p11.webp"
+                      alt="MBBR inlet flow stability report"
+                      footerLeft="Mean 77.60 KL • Std Dev 38.19 KL"
                       footerRight="Variability Zones"
                       onZoom={() => setZoomedPageIdx(1)}
                     />
@@ -265,19 +266,20 @@ export function PerformanceReport({ onOpenReportModal }: PerformanceReportProps)
                     <ChartCard
                       title="Tank Level Control Charts"
                       badge="BREACHES FLAGGED"
-                      image="/images/reports/sample_tank_level_control_charts.svg"
-                      alt="Sample tank level control charts"
+                      image="/images/reports/tank_level_control_charts_p2.webp"
+                      alt="Tank level control charts"
                       footerLeft="Treated, Collection & Soft Water"
-                      footerRight="30-Day Limits"
+                      footerRight="31-Day Limits"
                       onZoom={() => setZoomedPageIdx(2)}
                     />
                     <ChartCard
                       title="Treated Tank Process Stability"
-                      badge="CV: 9.9%"
-                      image="/images/reports/sample_treated_tank_stability.svg"
-                      alt="Sample treated water tank stability report"
-                      footerLeft="Mean Level 67.2% • Std Dev 6.6%"
-                      footerRight="29 of 30 days in ±2σ"
+                      badge="CV: 29.04%"
+                      badgeTone="amber"
+                      image="/images/reports/tank_level_stability_p5.webp"
+                      alt="Treated water tank stability report"
+                      footerLeft="Mean Level 64.29% • Std Dev 18.67%"
+                      footerRight="30 of 31 days in ±2σ"
                       onZoom={() => setZoomedPageIdx(3)}
                     />
                   </div>

@@ -15,7 +15,7 @@ const capabilities = [
 
 export function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden bg-white text-slate-600">
+    <footer className="relative w-full overflow-clip bg-white text-slate-600">
       <div className="network-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col px-5 pb-8 pt-14 sm:px-8 sm:pt-16">
