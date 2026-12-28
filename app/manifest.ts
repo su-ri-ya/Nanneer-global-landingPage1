@@ -2,14 +2,14 @@ import { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nanneer Consultancy - Commercial STP Operations",
+    name: "Nanneer Consultancy - STP, ETP & WTP Operations",
     short_name: "Nanneer Consultancy",
     description:
-      "Complete 24×7 commercial STP operations, treated water recovery, and monthly performance reporting with absolute accountability.",
+      "Complete 24×7 STP, ETP and WTP operations, water recovery, and monthly performance reporting with absolute accountability.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#0284c7",
+    background_color: "#f1f6f3",
+    theme_color: "#0067b1",
     icons: [
       {
         src: "/favicon.ico",

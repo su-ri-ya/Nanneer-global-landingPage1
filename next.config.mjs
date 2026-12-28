@@ -2,6 +2,8 @@ const isExport = process.env.NEXT_EXPORT === "true"
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets the finished site and "npm run dev" run side by side, each with its own build folder
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   output: isExport ? "export" : undefined,
   poweredByHeader: false,
   images: {

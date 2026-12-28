@@ -5,6 +5,7 @@ interface ContactRequestBody {
   type?: "assessment" | "report"
   email: string
   name?: string
+  service?: string
   buildingType?: string
   capacity?: string
   improvement?: string
@@ -49,6 +50,9 @@ export async function POST(req: Request) {
     const rawName = singleLine(clean(body.name, 120))
     const rawBuildingType = singleLine(clean(body.buildingType, 120))
 
+    // Only the plants offered in the form; anything else falls back to STP
+    const service = ["STP", "ETP", "WTP", "More than one"].find((s) => s === body.service) ?? "STP"
+
     // Escaped copies for the HTML email body
     const email = escapeHtml(rawEmail)
     const name = escapeHtml(rawName)
@@ -77,14 +81,14 @@ export async function POST(req: Request) {
 
     const subject =
       type === "report"
-        ? `[STP Report Request] New Inquiry from ${rawName || rawEmail}`
-        : `[Technical STP Assessment] New Inquiry for ${rawBuildingType || "Commercial Facility"}`
+        ? `[${service} Report Request] New Inquiry from ${rawName || rawEmail}`
+        : `[Technical ${service === "More than one" ? "Multi-plant" : service} Assessment] New Inquiry for ${rawBuildingType || "Commercial Facility"}`
 
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
         <div style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 24px 28px; color: #ffffff;">
           <h2 style="margin: 0 0 6px 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;">NANNEER CONSULTANCY</h2>
-          <p style="margin: 0; font-size: 13px; opacity: 0.9;">${type === "report" ? "Confidential Sample STP Report Request" : "Technical STP Assessment Inquiry"}</p>
+          <p style="margin: 0; font-size: 13px; opacity: 0.9;">${type === "report" ? `Confidential Sample ${service} Report Request` : "Technical Plant Assessment Inquiry"}</p>
         </div>
 
         <div style="padding: 28px;">
@@ -111,6 +115,11 @@ export async function POST(req: Request) {
               <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">Phone:</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a;">${phone}</td>
             </tr>` : ""}
+            ${type === "assessment" ? `
+            <tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">Plant:</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a; font-weight: 600;">${service}</td>
+            </tr>` : ""}
             ${buildingType ? `
             <tr>
               <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">Facility Type:</td>
@@ -118,7 +127,7 @@ export async function POST(req: Request) {
             </tr>` : ""}
             ${capacity ? `
             <tr>
-              <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">STP Capacity:</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 500;">Plant Capacity:</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a;">${capacity}</td>
             </tr>` : ""}
             ${improvement ? `
@@ -139,7 +148,7 @@ export async function POST(req: Request) {
         </div>
 
         <div style="background: #f8fafc; padding: 16px 28px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8; text-align: center;">
-          Sent automatically from Nanneer Consultancy STP Operations Portal
+          Sent automatically from Nanneer Consultancy website
         </div>
       </div>
     `
@@ -156,7 +165,7 @@ export async function POST(req: Request) {
 
       console.warn(
         "[Contact API] SMTP credentials not configured yet in .env.local. Submission logged successfully:\n",
-        { type, email, name, buildingType, capacity, improvement, message }
+        { type, service, email, name, buildingType, capacity, improvement, message }
       )
 
       return NextResponse.json({

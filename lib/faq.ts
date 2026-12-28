@@ -1,32 +1,7 @@
 export const FAQS = [
-  {
-    question: "What does your STP operations and maintenance service include?",
-    answer:
-      "Trained operators across three shifts, defined SOPs, supervision, preventive maintenance, water recovery tracking and a documented monthly performance report, all under one accountable service.",
-  },
-  {
-    question: "Which types of buildings do you work with?",
-    answer:
-      "Commercial offices and IT parks, hotels and hospitality properties, shopping malls and other commercial properties with an on-site sewage treatment plant.",
-  },
-  {
-    question: "Can you take over from our existing O&M contractor?",
-    answer:
-      "Yes. Choose “Existing O&M contractor transition” as your priority area in the assessment form and our engineering team will discuss the handover with you.",
-  },
-  {
-    question: "Where can treated STP water be reused?",
-    answer:
-      "Treated water is commonly reused for toilet flushing, gardening and cooling towers. The right use depends on your treatment stages and the quality of the treated water.",
-  },
-  {
-    question: "What is in the monthly performance report?",
-    answer:
-      "Water consumption and tank level control charts, process stability analysis, equipment uptime and records of scheduled activities. You can request a sample report from this page.",
-  },
-  {
-    question: "How do we get started?",
-    answer:
-      "Send your work email, building type and approximate plant capacity in KLD through the assessment form. Our team will contact you to review your plant's water recovery, compliance and reliability.",
-  },
+  { question: "What is included?", answer: "Trained operators, defined SOPs, supervision, preventive maintenance and a monthly performance report." },
+  { question: "Do you run ETPs and WTPs too?", answer: "Yes. Sewage, effluent and water treatment plants, together or separately." },
+  { question: "Can you take over from our current contractor?", answer: "Yes. Choose “Existing O&M contractor transition” in the form and we will discuss the handover." },
+  { question: "Where can treated STP water be reused?", answer: "Commonly for flushing, gardening and cooling towers. It depends on your treatment stages and water quality." },
+  { question: "How do we start?", answer: "Send your work email and plant type. Our team will contact you to review the plant." },
 ] as const

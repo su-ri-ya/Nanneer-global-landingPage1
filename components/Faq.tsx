@@ -1,36 +1,22 @@
-import React from "react"
-import { ChevronDown } from "lucide-react"
-import { SectionTag } from "@/components/ui/SectionTag"
+import { Plus } from "lucide-react"
 import { FAQS } from "@/lib/faq"
+
+// One answer is open at a time, so the section keeps to one screen.
+const together = { name: "faq" }
 
 export function Faq() {
   return (
-    <section id="faq" className="relative w-full overflow-clip bg-white pb-8 pt-20 sm:pt-24">
-      <div className="network-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-5 sm:px-8">
-        <div className="text-center">
-          <SectionTag className="mx-auto">COMMON QUESTIONS</SectionTag>
-          <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] tracking-[-0.045em] text-navy-900 text-balance">
-            STP Operations, Answered.
-          </h2>
-        </div>
-
-        <div className="mt-10 space-y-3">
-          {FAQS.map((faq) => (
-            <details
-              key={faq.question}
-              className="group rounded-2xl border border-navy-900/10 bg-white/90 shadow-soft transition-colors open:border-sky-300"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="font-display text-[15px] font-bold text-navy-900 sm:text-base">
-                  {faq.question}
-                </h3>
-                <ChevronDown
-                  className="h-4 w-4 shrink-0 text-sky-700 transition-transform duration-300 group-open:rotate-180"
-                  aria-hidden="true"
-                />
+    <section id="faq" aria-labelledby="faq-title" className="screen bg-paper">
+      <div className="shell grid gap-[clamp(1rem,3.6svh,2.5rem)]">
+        <h2 id="faq-title" className="title text-center text-[clamp(1.8rem,min(4vw,8svh),4rem)]">FAQ</h2>
+        <div className="mx-auto w-full max-w-[58rem] border-b-2 border-ink">
+          {FAQS.map((f, i) => (
+            <details key={f.question} {...together} open={i === 0} className="group border-t-2 border-ink">
+              <summary className="flex items-center justify-between gap-6 py-[clamp(0.8rem,2.4svh,1.6rem)]">
+                <h3 className="text-[clamp(1.1rem,min(1.7vw,3.2svh),1.6rem)] leading-snug font-semibold">{f.question}</h3>
+                <Plus aria-hidden className="shrink-0 transition-transform duration-300 group-open:rotate-45" />
               </summary>
-              <p className="px-5 pb-5 text-sm leading-[1.8] text-slate-600">{faq.answer}</p>
+              <p className="max-w-[38em] pb-[clamp(0.9rem,2.6svh,1.75rem)] text-muted md:text-lg">{f.answer}</p>
             </details>
           ))}
         </div>

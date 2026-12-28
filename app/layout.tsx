@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next"
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google"
+import { Hanken_Grotesk, Unbounded } from "next/font/google"
 import { SITE } from "@/lib/site"
 import "./globals.css"
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" })
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" })
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" })
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" })
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap" })
 
 export const viewport: Viewport = {
-  themeColor: "#0284c7",
+  themeColor: "#f1f6f3",
   width: "device-width",
   initialScale: 1,
 }
@@ -16,15 +15,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://nanneerconsultancy.com"),
   title: {
-    default: "Nanneer Consultancy | Commercial STP Operations & Maintenance",
+    default: "Nanneer Consultancy | STP, ETP & WTP Operations & Maintenance",
     template: "%s | Nanneer Consultancy",
   },
   description:
-    "24×7 STP operations and maintenance for commercial buildings in Chennai and Tamil Nadu. Water recovery, preventive maintenance and documented monthly reports.",
+    "24×7 operations and maintenance for sewage, effluent and water treatment plants in Chennai and Tamil Nadu. Water recovery, preventive maintenance and documented monthly reports.",
   keywords: [
     "Nanneer Consultancy",
     "STP operations and maintenance",
     "commercial sewage treatment plant",
+    "ETP operations and maintenance",
+    "effluent treatment plant Chennai",
+    "WTP operations and maintenance",
+    "water treatment plant Chennai",
     "STP plant operation Chennai",
     "STP maintenance Tamil Nadu",
     "MBBR sewage treatment plant",
@@ -45,9 +48,9 @@ export const metadata: Metadata = {
     canonical: "https://nanneerconsultancy.com",
   },
   openGraph: {
-    title: "Nanneer Consultancy | Commercial STP Operations & Maintenance",
+    title: "Nanneer Consultancy | STP, ETP & WTP Operations & Maintenance",
     description:
-      "Your STP is running. But is it delivering? 24×7 operations, water recovery, and monthly performance reporting with absolute accountability.",
+      "Your plant is running. But is it delivering? 24×7 operations, water recovery, and monthly performance reporting with absolute accountability.",
     url: "https://nanneerconsultancy.com",
     siteName: "Nanneer Consultancy",
     locale: "en_IN",
@@ -57,15 +60,15 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Nanneer Consultancy - Commercial STP Operations",
+        alt: "Your plant is running. But is it delivering? Nanneer Consultancy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nanneer Consultancy | Commercial STP Operations & Maintenance",
+    title: "Nanneer Consultancy | STP, ETP & WTP Operations & Maintenance",
     description:
-      "Complete 24×7 STP operations, water recovery, and monthly performance reporting with absolute accountability.",
+      "Complete 24×7 STP, ETP and WTP operations, water recovery, and monthly performance reporting with absolute accountability.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -122,9 +125,17 @@ const organizationSchema = {
     itemListElement: [
       {
         "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Effluent Treatment Plant (ETP) Operations & Maintenance", description: "Equalisation, chemical dosing, biological treatment, sludge handling and discharge records." },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: "Water Treatment Plant (WTP) Operations & Maintenance", description: "Filtration, softening, reverse osmosis and disinfection, with outlet water quality records." },
+      },
+      {
+        "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "24×7 Commercial STP Operations & Maintenance",
+          name: "24×7 STP, ETP & WTP Operations & Maintenance",
           description: "End-to-end operational management of MBBR, SBR, and ASP wastewater treatment plants.",
         },
       },
@@ -169,14 +180,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en-IN" className={`${jakarta.variable} ${grotesk.variable} ${jetbrains.variable}`}>
+    <html lang="en-IN" className={`${hanken.variable} ${unbounded.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-teal-500 selection:text-white">
+      <body className="antialiased">
         {children}
       </body>
     </html>

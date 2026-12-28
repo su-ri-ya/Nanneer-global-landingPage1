@@ -1,50 +1,30 @@
-"use client"
-
-import React, { useCallback, useState } from "react"
-import { MotionConfig } from "framer-motion"
-import { Navbar } from "@/components/Navbar"
-import { Hero } from "@/components/Hero"
-import { ProblemTimeline } from "@/components/custom/ProblemTimeline"
-import { FlowJourney } from "@/components/custom/FlowJourney"
-import { PerformanceReport } from "@/components/PerformanceReport"
+import { Approach } from "@/components/Approach"
+import { CaseStudy } from "@/components/CaseStudy"
+import { Contact } from "@/components/Contact"
 import { Faq } from "@/components/Faq"
-import { ContactForm } from "@/components/ContactForm"
-import { ReportModal } from "@/components/ReportModal"
 import { Footer } from "@/components/Footer"
+import { Hero } from "@/components/Hero"
+import { Navbar } from "@/components/Navbar"
+import { Performance } from "@/components/Performance"
+import { ReportDialog } from "@/components/ReportDialog"
+import { Services } from "@/components/Services"
 
-export default function Draft3HomePage() {
-  const [reportModalOpen, setReportModalOpen] = useState(false)
-  const openReportModal = useCallback(() => setReportModalOpen(true), [])
-  const closeReportModal = useCallback(() => setReportModalOpen(false), [])
-
+export default function HomePage() {
   return (
-    <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-white text-navy-900 selection:bg-sky-200 selection:text-navy-950 font-body">
+    <>
+      <a className="skip" href="#main">Skip to content</a>
       <Navbar />
-
-      <main className="w-full">
-        {/* Screen 1: Dark hero + connected problem strip (#why-nanneer) */}
-        <Hero onOpenReportModal={openReportModal} />
-
-        {/* Screen 2: Managing an STP should not be a daily headache */}
-        <ProblemTimeline />
-
-        {/* Screen 3: The solution — connected treatment journey (#our-approach) */}
-        <FlowJourney />
-
-        {/* Screen 3: Performance control room + report viewer (#performance) */}
-        <PerformanceReport onOpenReportModal={openReportModal} />
-
+      <main id="main">
+        <Hero />
+        <Services />
+        <Approach />
+        <Performance />
+        <CaseStudy />
         <Faq />
-
-        {/* Screen 4: Assessment & contact (#contact) */}
-        <ContactForm />
+        <Contact />
       </main>
-
       <Footer />
-
-      <ReportModal isOpen={reportModalOpen} onClose={closeReportModal} />
-    </div>
-    </MotionConfig>
+      <ReportDialog />
+    </>
   )
 }
