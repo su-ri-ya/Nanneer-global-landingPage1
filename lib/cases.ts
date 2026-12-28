@@ -10,13 +10,13 @@ export const CASES: Case[] = [
   {
     // Kept general on purpose: no client name or figures. Based on the sample report (MBBR inlet flow, treated water tank level).
     plant: "STP", name: "Sewage treatment", photo: "/images/services/stp-3.webp", focus: "50% 8%",
-    title: "The flow kept changing. Every day is on record.",
+    title: "Variable inflow. Consistent oversight.",
     rows: [
-      ["The problem", "At a tech park, sewage flow into the STP rose and fell widely from one day to the next."],
-      ["What we track", "Flowmeter readings and tank levels are plotted every day against set limits, so anything unusual stands out."],
-      ["What it shows", "Treated water level stayed within its expected range on almost every day of the month, and the exception was clearly marked."],
+      ["The problem", "At a commercial facility, daily sewage inflow varied widely, so the treatment process needed close and continuous oversight."],
+      ["Our approach", "Inflow and tank levels are measured daily and reviewed against control limits, so every deviation is identified and recorded."],
+      ["The result", "Treated water levels remained within the expected range on almost every day of the reporting month, with the exception clearly documented."],
     ],
-    close: "Every day recorded. Every exception marked.",
+    close: "Measured daily. Documented monthly.",
   },
   {
     // From Nanneer's ETP brief.
