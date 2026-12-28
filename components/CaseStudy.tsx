@@ -28,7 +28,7 @@ export function CaseStudy() {
   return (
     <section id="case-study" aria-label="Case studies" className="flex min-h-[calc(100svh-4rem)] flex-col bg-clear lg:grid lg:grid-cols-[5fr_7fr]">
       <div className="relative min-h-16 flex-1 overflow-hidden">
-        {CASES.map((c, i) => <Image key={c.plant} src={c.photo} alt="" fill sizes="(min-width: 64rem) 42vw, 100vw" className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${i === open ? "" : "opacity-0"}`} />)}
+        {CASES.map((c, i) => <Image key={c.plant} src={c.photo} alt="" fill style={{ objectPosition: c.focus }} sizes="(min-width: 64rem) 42vw, 100vw" className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${i === open ? "" : "opacity-0"}`} />)}
       </div>
       <div className="flex flex-col justify-center px-5 py-4 sm:px-10 sm:py-[clamp(0.75rem,4svh,3.75rem)] lg:pr-[max(4.2vw,calc((100vw-98rem)/2+4.5rem))] lg:pl-[clamp(2.5rem,4.5vw,5rem)]">
         <div role="tablist" aria-label="Case studies" onKeyDown={onKeyDown} className="flex gap-6 sm:gap-8">
@@ -43,8 +43,8 @@ export function CaseStudy() {
               <h2 className="title text-[clamp(1.3rem,min(3vw,5.6svh),3.4rem)]">{c.title}</h2>
               <dl className="mt-3 border-b-2 border-ink sm:mt-[clamp(0.75rem,3.2svh,2.25rem)]">
                 {c.rows.map(([name, text]) => (
-                  <div key={name} className="grid gap-x-6 border-t-2 border-ink py-2 leading-snug sm:grid-cols-[8rem_1fr] sm:py-[clamp(0.45rem,1.8svh,1.25rem)] xl:grid-cols-[10rem_1fr] xl:text-[clamp(1rem,2.5svh,1.125rem)]">
-                    <dt className="font-bold">{name}</dt><dd className="max-sm:mt-0.5 max-sm:text-[0.98rem]">{text}</dd>
+                  <div key={name} className="gap-x-6 border-t-2 border-ink py-2 leading-snug sm:grid sm:grid-cols-[8rem_1fr] sm:py-[clamp(0.45rem,1.8svh,1.25rem)] xl:grid-cols-[10rem_1fr] xl:text-[clamp(1rem,2.5svh,1.125rem)]">
+                    <dt className="font-bold max-sm:mr-1.5 max-sm:inline max-sm:after:content-[':']">{name}</dt><dd className="max-sm:inline">{text}</dd>
                   </div>
                 ))}
               </dl>

@@ -1,6 +1,6 @@
 import type { Lead } from "./site"
 
-export interface Case { plant: Extract<Lead["service"], "STP" | "ETP">; name: string; photo: string; title: string; rows: [string, string][]; close: string }
+export interface Case { plant: Extract<Lead["service"], "STP" | "ETP">; name: string; photo: string; focus: string; title: string; rows: [string, string][]; close: string }
 
 /** Tells the case study section which story to show. */
 export const CASE_EVENT = "nanneer:case"
@@ -9,7 +9,7 @@ export const CASE_EVENT = "nanneer:case"
 export const CASES: Case[] = [
   {
     // Kept general on purpose: no client name or figures. Based on the sample report (MBBR inlet flow, treated water tank level).
-    plant: "STP", name: "Sewage treatment", photo: "/images/services/stp-3.webp",
+    plant: "STP", name: "Sewage treatment", photo: "/images/services/stp-3.webp", focus: "50% 8%",
     title: "The flow kept changing. Every day is on record.",
     rows: [
       ["The problem", "At a tech park, sewage flow into the STP rose and fell widely from one day to the next."],
@@ -20,7 +20,7 @@ export const CASES: Case[] = [
   },
   {
     // From Nanneer's ETP brief.
-    plant: "ETP", name: "Effluent treatment", photo: "/images/services/etp-2.webp",
+    plant: "ETP", name: "Effluent treatment", photo: "/images/services/etp-2.webp", focus: "50% 55%",
     title: "The pump was running. The entire ETP was paying the price.",
     rows: [
       ["The problem", "At a pharmaceutical facility in Sri Lanka, chemical use, energy costs and biological instability kept rising, although effluent quality was largely acceptable."],
