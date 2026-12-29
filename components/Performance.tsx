@@ -14,7 +14,7 @@ export function Performance() {
   const p = PAGES[page]
 
   return (
-    <section id="performance" aria-labelledby="performance-title" className="screen bg-paper">
+    <section id="performance" aria-labelledby="performance-title" className="one-screen bg-paper">
       <div className="shell flex flex-1 flex-col gap-5 lg:grid lg:grid-cols-[5fr_6fr] lg:gap-16">
         <div className="flex flex-col lg:justify-center">
           <h2 id="performance-title" className="title text-[clamp(1.6rem,min(3.3vw,6.6svh),3.8rem)]">Performance you can measure. Documented every month.</h2>

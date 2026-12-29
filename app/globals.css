@@ -39,9 +39,10 @@
 .skip { position: fixed; left: 1rem; top: -6rem; z-index: 100; background: var(--color-brand); color: #fff; padding: 0.75rem 1rem; font-weight: 650; }
 .skip:focus { top: 1rem; }
 
-/* ---------- Every section fills exactly one screen under the header; it only grows if the text could not fit ---------- */
-:root { --foot: 4.5rem; }
-.screen { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 4rem); padding-block: clamp(1.1rem, 4.6svh, 3.75rem); }
+/* ---------- Our approach and FAQ are as tall as their content; Performance and Case studies fill one screen ---------- */
+:root { --foot: 4.5rem; --pad: clamp(3.25rem, 9.5svh, 6.5rem); }
+@layer components { .screen { padding-block: var(--pad); } }
+.one-screen { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 4rem); padding-block: clamp(1.1rem, 4.6svh, 3.75rem); }
 
 /* ---------- Contact: the page closes on the same night plant it opened with ---------- */
 .contact { --night: var(--color-night); --edge: clamp(1.25rem, 4.2vw, 4.5rem); position: relative; display: grid; grid-template-rows: minmax(13rem, 1fr) auto auto; min-height: calc(100svh - 4rem); overflow: hidden; background: var(--night); color: #fff; }
@@ -49,26 +50,12 @@
 .contact-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; mask-image: linear-gradient(transparent, #000 45% 88%, transparent); }
 .contact h2 { position: relative; padding: clamp(1.1rem, 5svh, 4rem) var(--edge) 0; font-size: clamp(1.55rem, 7.4vw, 3.6rem); }
 .contact h2 span { display: block; }
-.contact-form { grid-row: 2; padding: 0 var(--edge); }
-.picks { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: inherit; column-gap: 0.5rem; }
-.picks label { display: grid; place-items: center; min-height: 2.9rem; background: rgb(255 255 255 / 0.1); font-weight: 650; white-space: nowrap; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
-.picks label:hover { background: rgb(255 255 255 / 0.2); }
-.picks label:has(:checked) { background: var(--color-clear); color: var(--color-ink); }
-.picks label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
-.cell { position: relative; display: block; min-width: 0; background: rgb(255 255 255 / 0.1); border-bottom: 2px solid rgb(255 255 255 / 0.45); transition: background-color 0.25s, border-color 0.25s; }
-.cell:hover { background: rgb(255 255 255 / 0.15); }
-.cell:focus-within { background: rgb(255 255 255 / 0.17); border-color: var(--color-clear); box-shadow: 0 2px 0 var(--color-clear); }
-.cell > span { position: absolute; top: 0.45rem; left: 1rem; font-size: 0.875rem; line-height: 1.2; color: var(--color-clear); pointer-events: none; }
-.cell input, .cell select { width: 100%; height: 3.5rem; padding: 1.35rem 1rem 0.2rem; background: transparent; border: 0; border-radius: 0; outline: 0; appearance: none; color: #fff; color-scheme: dark; font-size: 1.0625rem; font-weight: 550; text-overflow: ellipsis; }
-.cell select { padding-right: 3rem; }
-.cell input::placeholder { color: rgb(255 255 255 / 0.62); opacity: 1; font-weight: 400; }
-.cell input:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 99999s; }
-.cell option { background: var(--color-ink); color: #fff; }
-.cell svg { position: absolute; top: 50%; right: 1rem; translate: 0 -50%; pointer-events: none; }
-.contact .btn:hover { background: #fff; color: var(--night); }
+.contact-form { position: relative; grid-row: 2; margin: 0 clamp(0.75rem, 4.2vw, 4.5rem); padding: clamp(1.1rem, 4vw, 2rem); background: #fff; color: var(--color-ink); }
+.contact-form :focus-visible { outline-color: var(--color-ink); }
+.contact .btn:hover { background: var(--color-ink); color: #fff; }
 .reach { grid-row: 3; display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0.6rem 1.25rem; margin: 1rem var(--edge); font-size: 1rem; font-style: normal; font-weight: 600; line-height: 1.35; }
 .reach span { display: block; font-size: 0.875rem; font-weight: 400; color: var(--color-clear); }
-.reach a { display: inline-block; padding-bottom: 0.25rem; text-decoration: underline 2px transparent; text-underline-offset: 0.3em; transition: text-decoration-color 0.25s; }
+.reach a { display: inline-block; white-space: nowrap; padding-bottom: 0.25rem; text-decoration: underline 2px transparent; text-underline-offset: 0.3em; transition: text-decoration-color 0.25s; }
 .reach a:hover { text-decoration-color: var(--color-clear); }
 .reach p:nth-child(3) { grid-column: 1 / -1; }
 /* Below computer width the plant stands under the words, never behind them */
@@ -77,17 +64,15 @@
   .contact-scene picture { position: relative; order: 1; flex: 1; min-height: 7.5rem; margin-top: -0.5rem; }
   .contact-scene img { object-position: 50% 66%; mask-image: linear-gradient(transparent, #000 28% 85%, transparent); }
 }
-@media (max-width: 22.49rem) { .picks label { font-size: 0.875rem; } .reach { font-size: 0.9rem; column-gap: 0.75rem; } }
+@media (max-width: 22.49rem) { .reach { font-size: 0.9rem; column-gap: 0.75rem; } }
 @media (min-width: 40rem) { .reach { grid-template-columns: auto auto minmax(auto, 20rem); justify-content: start; column-gap: clamp(1.75rem, 3vw, 3.5rem); font-size: 1.125rem; } .reach p:nth-child(3) { grid-column: auto; } }
 @media (min-width: 48rem) { .contact { min-height: calc(100svh - 4rem - var(--foot)); } }
 @media (min-width: 64rem) {
-  .contact { --edge: max(4.2vw, calc((100vw - 98rem) / 2 + 4.5rem)); grid-template: 1fr auto / 1fr clamp(25rem, 35vw, 36rem); column-gap: clamp(2rem, 4vw, 5rem); padding-inline: var(--edge); }
+  .contact { --edge: max(4.2vw, calc((100vw - 98rem) / 2 + 4.5rem)); grid-template: 1fr auto / 1fr clamp(26rem, 38vw, 37rem); column-gap: clamp(2rem, 4vw, 5rem); padding-inline: var(--edge); }
   .contact-scene img { left: calc(-1 * var(--edge)); max-width: none; width: calc(100% + var(--edge) + clamp(2rem, 4vw, 5rem)); object-position: 62% 100%; mask-image: linear-gradient(90deg, #000 80%, transparent), linear-gradient(transparent 20%, #000 48%); mask-composite: intersect; }
   .contact h2 { padding-inline: 0; font-size: clamp(2rem, min(3.7vw, 7.4svh), 4.2rem); }
-  .contact-form { grid-area: 1 / 2 / 3; align-self: center; padding: clamp(1rem, 4svh, 3rem) 0; }
-  .picks label { min-height: clamp(2.9rem, 6.6svh, 3.75rem); }
-  .cell input, .cell select { height: clamp(3.5rem, 8.4svh, 4.5rem); }
-  .reach { grid-area: 2 / 1; margin: 0 0 clamp(1.25rem, 4.5svh, 3rem); border-top: 1px solid rgb(255 255 255 / 0.3); padding-top: clamp(0.75rem, 2.2svh, 1.25rem); font-size: clamp(1.0625rem, 1.3vw, 1.375rem); }
+  .contact-form { grid-area: 1 / 2 / 3; align-self: center; margin: clamp(1rem, 3svh, 3rem) 0; padding: clamp(1.1rem, 3.2svh, 2.25rem) clamp(1.25rem, 2vw, 2.25rem); }
+  .reach { grid-area: 2 / 1; column-gap: clamp(1rem, 4.5vw - 1.9rem, 3.5rem); margin: 0 0 clamp(1.25rem, 4.5svh, 3rem); border-top: 1px solid rgb(255 255 255 / 0.3); padding-top: clamp(0.75rem, 2.2svh, 1.25rem); font-size: clamp(1.0625rem, 1.3vw, 1.375rem); }
 }
 
 /* ---------- Opening: the whole plant from straight above, drawn live; the words stand over the calm raw water ---------- */
@@ -106,15 +91,17 @@ video.live { object-position: 60% 0; } @media (orientation: portrait) { video.li
 .hero .btn:hover, .hero .btn-line:hover { background: #fff; color: var(--deep); }
 /* A phone held sideways: everything on the first screen */
 @media (orientation: landscape) and (max-height: 30rem) { .hero { min-height: max(calc(100svh - 4rem), 16rem); } .hero-words { padding-block: 0.9rem; } .hero-lead { margin-top: 0.5rem; } .hero-lead p { font-size: 1rem; } .hero-lead div { margin-top: 0.6rem; } .hero-lead .btn, .hero-lead .btn-line { min-height: 2.75rem; padding-block: 0.4rem; } }
+/* Phones: the two buttons share one row, equally wide */
+@media (max-width: 29.99rem) { .hero-lead div { flex-wrap: nowrap; gap: 0.5rem; } .hero-lead .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.25rem; font-size: clamp(0.875rem, 4.1vw, 1.0625rem); white-space: nowrap; } }
 @media (orientation: portrait) { .hero h1 { font-size: clamp(1.7rem, min(8.6vw, 5.2svh), 4rem); } }
 
 /* ---------- Services: three photo panels, the open one is wide ---------- */
-.plants { display: flex; gap: 4px; height: calc(100svh - 4rem); min-height: 28rem; background: var(--color-paper); }
+.plants { display: flex; gap: 4px; height: calc(100svh - 4rem); min-height: 28rem; background: var(--color-night); }
 .plant { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; contain: strict; background: var(--color-ink); color: #fff; transition: flex-grow 0.8s var(--ease-swell); }
 .plant[data-open] { flex-grow: 4.2; }
 .plant img { position: absolute; top: 0; left: 50%; width: max(100%, 69vw); max-width: none; height: 100%; object-fit: cover; opacity: 0; translate: -50% 0; scale: 1.05; transition: opacity 0.6s, scale 1.4s var(--ease-swell); }
 .plant img[data-on] { opacity: 1; scale: 1; }
-.plant::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(6 43 69 / 0.78), rgb(6 43 69 / 0.64) 18%, rgb(6 43 69 / 0) 46%), linear-gradient(0deg, rgb(6 43 69 / 0.94), rgb(6 43 69 / 0.8) 34%, rgb(6 43 69 / 0) 68%); }
+.plant::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(6 43 69 / 0.78), rgb(6 43 69 / 0.64) 18%, rgb(6 43 69 / 0) 46%), linear-gradient(0deg, var(--color-night), rgb(6 43 69 / 0.8) 34%, rgb(6 43 69 / 0) 68%); }
 .plant:not([data-open])::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(6 43 69 / 0.45); transition: opacity 0.3s; }
 .plant:not([data-open]):hover::before { opacity: 0; }
 .plant-name { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 2vw, 2.25rem); text-align: left; }

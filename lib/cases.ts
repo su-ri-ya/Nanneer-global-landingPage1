@@ -9,7 +9,7 @@ export const CASE_EVENT = "nanneer:case"
 export const CASES: Case[] = [
   {
     // Kept general on purpose: no client name or figures. Based on the sample report (MBBR inlet flow, treated water tank level).
-    plant: "STP", name: "Sewage treatment", photo: "/images/services/stp-3.webp", focus: "50% 8%",
+    plant: "STP", name: "Sewage treatment", photo: "/images/services/stp-3.webp", focus: "50% 18%",
     title: "Variable inflow. Consistent oversight.",
     rows: [
       ["The problem", "At a commercial facility, daily sewage inflow varied widely, so the treatment process needed close and continuous oversight."],
@@ -20,7 +20,7 @@ export const CASES: Case[] = [
   },
   {
     // From Nanneer's ETP brief.
-    plant: "ETP", name: "Effluent treatment", photo: "/images/services/etp-2.webp", focus: "50% 55%",
+    plant: "ETP", name: "Effluent treatment", photo: "/images/services/etp-2.webp", focus: "50% 45%",
     title: "The pump was running. The entire ETP was paying the price.",
     rows: [
       ["The problem", "At a pharmaceutical facility in Sri Lanka, chemical use, energy costs and biological instability kept rising, although effluent quality was largely acceptable."],
