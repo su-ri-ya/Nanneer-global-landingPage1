@@ -28,7 +28,9 @@
 }
 
 @utility shell { width: 100%; max-width: 98rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.2vw, 4.5rem); }
-@utility title { font-family: var(--font-display); font-weight: 750; font-stretch: 108%; font-size-adjust: 0.58; line-height: 1.06; letter-spacing: -0.03em; }
+/* Shown for the moment before Archivo arrives: as wide as Archivo, so headings do not change size */
+@font-face { font-family: "Heading Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); font-weight: 100 900; size-adjust: 117.2%; }
+@utility title { font-family: var(--font-display); font-weight: 750; font-stretch: 108%; line-height: 1.06; letter-spacing: -0.03em; }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.7rem 1.4rem;
   font-weight: 650; line-height: 1.2; transition: background-color 0.25s, color 0.25s;
@@ -80,7 +82,8 @@
 .live-first img, .live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .live { opacity: 0; transition: opacity 0.6s; }
 .live[data-on] { opacity: 1; }
-video.live { object-position: 60% 0; } @media (orientation: portrait) { video.live { object-position: 0 100%; } }
+.live-first img { object-position: 0 0; animation: appear 0.35s both; } @keyframes appear { from { opacity: 0; } }
+video.live, .film-first img { object-position: 60% 0; } @media (orientation: portrait) { video.live, .film-first img { object-position: 0 100%; } }
 .hero-words { position: relative; padding-block: clamp(1.25rem, 6svh, 4rem) 2rem; }
 .hero h1 { font-size: clamp(2rem, min(4.7vw, 8.6svh), 5.6rem); line-height: 1.06; }
 .hero h1 span { display: block; }

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next"
-import { Archivo, Hanken_Grotesk } from "next/font/google"
+import { Hanken_Grotesk } from "next/font/google"
+import localFont from "next/font/local"
 import { CONTACT_READY, SITE } from "@/lib/site"
 import "./globals.css"
 
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" })
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" })
+// Archivo (Google Fonts, SIL Open Font License), kept here so that its size can be matched to the stand-in in globals.css
+const archivo = localFont({ src: "./fonts/archivo.woff2", weight: "100 900", declarations: [{ prop: "font-stretch", value: "62% 125%" }, { prop: "size-adjust", value: "110%" }], variable: "--font-archivo", display: "swap", adjustFontFallback: false, fallback: ["Heading Stand-in"] })
 
 export const viewport: Viewport = {
   themeColor: "#f1f6f3",

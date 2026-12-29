@@ -5,39 +5,61 @@ import { useEffect, useRef, useState } from "react"
 /** Names of drawing programs that work without a graphics chip */
 const NO_CHIP = /swiftshader|basic render|warp|llvmpipe|softpipe|software/i
 
-/** One full-screen simulation. Where the browser has no graphics chip to draw with, or the chip is far too slow, a recorded film of the same scene plays instead. It runs only while it is on screen, lowers its own resolution on slow devices, and shows one still picture to people who ask for less motion. */
+/** First pictures of the live drawing for each kind of screen, made with tools/film/stills.mjs. Framed like the drawing, so nothing moves when it takes over. */
+const FIRST = [["(min-aspect-ratio: 21/10)", "wide"], ["(min-aspect-ratio: 39/20)", "desk"], ["(min-aspect-ratio: 8/5)", "laptop"], ["(min-aspect-ratio: 1/1)", "square"], ["(min-aspect-ratio: 13/20)", "tablet"]]
+
+/** One full-screen simulation. Its first picture shows until the drawing is ready. Where the browser has no graphics chip to draw with, or the chip is far too slow, a recorded film of the same scene plays instead, over the film's own first picture. It runs only while it is on screen, lowers its own resolution on slow devices, and shows one still picture to people who ask for less motion. */
 export function Live({ shader, picture }: { shader: string; picture: string }) {
-  const ref = useRef<HTMLCanvasElement>(null), [film, setFilm] = useState(false)
+  const ref = useRef<HTMLCanvasElement>(null), first = useRef<HTMLImageElement>(null)
+  const [kind, setKind] = useState<"" | "live" | "film">("") // unknown until the browser has been asked
 
   useEffect(() => {
-    if (film) return
-    const c = ref.current!, gl = c.getContext("webgl2", { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true, powerPreference: "high-performance" })
-    if (!gl) return setFilm(true)
-    const chip = gl.getExtension("WEBGL_debug_renderer_info")
-    if (NO_CHIP.test(String(gl.getParameter(chip ? chip.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) return setFilm(true)
-    const program = gl.createProgram()!
-    for (const [type, text] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(p, 0., 1.); }"], [gl.FRAGMENT_SHADER, shader]] as const) {
-      const s = gl.createShader(type)!; gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s)
-    }
-    gl.linkProgram(program)
-    // The graphics driver prepares the picture in the background; the page never waits for it
-    const ready = gl.getExtension("KHR_parallel_shader_compile")
-    let stop = () => {}, wait = 0
-    const check = () => {
-      if (ready && !gl.getProgramParameter(program, ready.COMPLETION_STATUS_KHR)) { wait = window.setTimeout(check, 50); return }
-      if (gl.getProgramParameter(program, gl.LINK_STATUS)) { stop = start(c, gl, program, () => setFilm(true)); c.dataset.on = "" }
-      else { setFilm(true); console.error(gl.getProgramInfoLog(program), ...(gl.getAttachedShaders(program) ?? []).map((s) => gl.getShaderInfoLog(s))) }
-    }
-    check()
-    const lost = () => { stop(); delete c.dataset.on } // the still picture shows again
-    c.addEventListener("webglcontextlost", lost)
-    return () => { c.removeEventListener("webglcontextlost", lost); window.clearTimeout(wait); stop(); gl.deleteProgram(program) }
-  }, [shader, film])
+    if (kind) return
+    const gl = ref.current!.getContext("webgl2", { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true, powerPreference: "high-performance" })
+    const chip = gl?.getExtension("WEBGL_debug_renderer_info")
+    setKind(!gl || NO_CHIP.test(String(gl.getParameter(chip ? chip.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) ? "film" : "live")
+  }, [kind])
 
+  useEffect(() => {
+    if (kind !== "live") return
+    const c = ref.current!, gl = c.getContext("webgl2")
+    if (!gl) return setKind("film")
+    let program: WebGLProgram | null = null, stop = () => {}, wait = 0, gone = false
+    // The last drawing stays up until the film's first picture has arrived
+    const toFilm = () => { const i = new Image(); i.onload = i.onerror = () => setKind("film"); i.src = `${picture}-${window.matchMedia("(orientation: portrait)").matches ? "tall" : "wide"}.webp` }
+    const pause = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
+    const begin = () => { if (gone || !program || gl.isContextLost()) return; stop = start(c, gl, program, toFilm); c.dataset.on = "" }
+    const prepare = () => {
+      if (gone) return
+      const made = program = gl.createProgram()!
+      for (const [type, text] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); gl_Position = vec4(p, 0., 1.); }"], [gl.FRAGMENT_SHADER, shader]] as const) {
+        const s = gl.createShader(type)!; gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(made, s)
+      }
+      gl.linkProgram(made)
+      // The graphics driver prepares the picture in the background; the page never waits for it
+      const ready = gl.getExtension("KHR_parallel_shader_compile")
+      const check = () => {
+        if (ready && !gl.getProgramParameter(made, ready.COMPLETION_STATUS_KHR)) { wait = window.setTimeout(check, 50); return }
+        // The plant is laid out around the words, so the words get their final font first (or two seconds at most)
+        if (gl.getProgramParameter(made, gl.LINK_STATUS)) Promise.race([document.fonts.ready, pause(2000)]).then(begin)
+        else { setKind("film"); console.error(gl.getProgramInfoLog(made), ...(gl.getAttachedShaders(made) ?? []).map((s) => gl.getShaderInfoLog(s))) }
+      }
+      check()
+    }
+    // Preparing can keep the graphics chip busy for a while on a first visit, so the first picture gets on screen before it
+    Promise.race([first.current?.decode().catch(() => {}), pause(1500)]).then(() => pause(80)).then(prepare)
+    const lost = () => { stop(); setKind("film") }
+    c.addEventListener("webglcontextlost", lost)
+    return () => { gone = true; c.removeEventListener("webglcontextlost", lost); window.clearTimeout(wait); stop(); if (program) gl.deleteProgram(program) }
+  }, [shader, picture, kind])
+
+  const still = <picture className="live-first film-first"><source media="(orientation: portrait)" srcSet={`${picture}-tall.webp`} /><img src={`${picture}-wide.webp`} alt="" fetchPriority="high" decoding="async" /></picture>
+  if (kind === "film") return <>{still}<Recording src={picture} /></>
   return (
     <>
-      <picture className="live-first"><source media="(orientation: portrait)" srcSet={`${picture}-tall.webp`} /><img src={`${picture}-wide.webp`} alt="" fetchPriority="high" decoding="async" /></picture>
-      {film ? <Recording src={picture} /> : <canvas ref={ref} aria-hidden className="live" />}
+      {kind === "live" && <picture className="live-first">{FIRST.map(([media, name]) => <source key={name} media={media} srcSet={`/films/first-${name}.webp`} />)}<img ref={first} src="/films/first-phone.webp" alt="" fetchPriority="high" decoding="async" /></picture>}
+      <canvas ref={ref} aria-hidden className="live" />
+      <noscript>{still}</noscript>
     </>
   )
 }
