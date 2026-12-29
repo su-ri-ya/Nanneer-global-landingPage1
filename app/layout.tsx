@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Hanken_Grotesk, Unbounded } from "next/font/google"
-import { SITE } from "@/lib/site"
+import { CONTACT_READY, SITE } from "@/lib/site"
 import "./globals.css"
 
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" })
@@ -105,10 +105,12 @@ const organizationSchema = {
     "Premier environmental and sewage treatment plant (STP) operations & maintenance consultancy for commercial buildings, tech parks, hospitals, and residential townships across Tamil Nadu and India.",
   address: {
     "@type": "PostalAddress",
+    ...((SITE.streetAddress as string) && { streetAddress: SITE.streetAddress, postalCode: SITE.postalCode || undefined }),
     addressLocality: "Chennai",
     addressRegion: "Tamil Nadu",
     addressCountry: "IN",
   },
+  ...(CONTACT_READY && { telephone: SITE.phoneHref.replace("tel:", ""), email: SITE.email }),
   areaServed: [
     {
       "@type": "State",

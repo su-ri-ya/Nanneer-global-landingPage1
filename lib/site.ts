@@ -2,16 +2,20 @@
 export const SITE = {
   name: "Nanneer Consultancy",
   url: "https://nanneerconsultancy.com",
-  // TODO: placeholder contact details. Replace all four before going live.
-  phoneDisplay: "+91 00000 00000",
-  phoneHref: "tel:+910000000000",
-  whatsappNumber: "910000000000",
-  email: "contact@example.com",
+  phoneDisplay: "+91 98400 23456",
+  phoneHref: "tel:+919840023456",
+  email: "contact@nanneer.com",
+  /** Street, area and PIN code. While this is empty the page shows only the city. */
+  streetAddress: "",
+  postalCode: "",
   city: "Chennai",
 } as const
 
-/** Phone, email and WhatsApp links stay hidden until the placeholders above are replaced. */
-export const CONTACT_READY = !(SITE.email as string).endsWith("@example.com") && !(SITE.whatsappNumber as string).endsWith("0000000000")
+/** Address line on the page: the full address once the street is filled in, the city until then. */
+export const ADDRESS = (SITE.streetAddress as string) ? `${SITE.streetAddress}, ${`${SITE.city} ${SITE.postalCode}`.trim()}` : SITE.city
+
+/** Phone and email links stay hidden until the placeholders above are replaced. */
+export const CONTACT_READY = !(SITE.email as string).endsWith("@example.com") && !(SITE.phoneHref as string).endsWith("0000000000")
 
 export const NAV_ITEMS = [
   { label: "Services", href: "#services", id: "services" },
@@ -20,10 +24,6 @@ export const NAV_ITEMS = [
   { label: "Case studies", href: "#case-study", id: "case-study" },
   { label: "Contact", href: "#contact", id: "contact" },
 ] as const
-
-export function whatsappLink(text: string) {
-  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`
-}
 
 export const BUILDINGS = ["Commercial Office / IT Park", "Hotel & Hospitality", "Shopping Mall", "Other Commercial Property"] as const
 export const PRIORITIES = ["Overall plant performance", "Existing O&M contractor transition", "Treated water circular reuse", "Breakdowns & compliance issues", "Technical assessment", "O&M proposal"] as const
