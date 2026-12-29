@@ -10,7 +10,7 @@
   --color-brand: #0067b1;
   --color-clear: #b9e4ee;
   --color-night: #07182d;
-  --font-display: var(--font-unbounded), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
   --font-sans: var(--font-hanken), system-ui, sans-serif;
   --ease-swell: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -28,7 +28,7 @@
 }
 
 @utility shell { width: 100%; max-width: 98rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.2vw, 4.5rem); }
-@utility title { font-family: var(--font-display); font-weight: 600; line-height: 1.06; letter-spacing: -0.045em; }
+@utility title { font-family: var(--font-display); font-weight: 750; font-stretch: 108%; font-size-adjust: 0.58; line-height: 1.06; letter-spacing: -0.03em; }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.7rem 1.4rem;
   font-weight: 650; line-height: 1.2; transition: background-color 0.25s, color 0.25s;

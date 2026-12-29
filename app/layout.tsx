@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next"
-import { Hanken_Grotesk, Unbounded } from "next/font/google"
+import { Archivo, Hanken_Grotesk } from "next/font/google"
 import { CONTACT_READY, SITE } from "@/lib/site"
 import "./globals.css"
 
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" })
-const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap" })
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" })
 
 export const viewport: Viewport = {
   themeColor: "#f1f6f3",
@@ -182,7 +182,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en-IN" className={`${hanken.variable} ${unbounded.variable}`}>
+    <html lang="en-IN" className={`${hanken.variable} ${archivo.variable}`}>
       <head>
         <script
           type="application/ld+json"
