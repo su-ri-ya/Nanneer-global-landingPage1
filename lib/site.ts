@@ -2,9 +2,10 @@
 export const SITE = {
   name: "Nanneer Consultancy",
   url: "https://nanneerconsultancy.com",
-  phoneDisplay: "+91 98400 23456",
-  phoneHref: "tel:+919840023456",
-  email: "contact@nanneer.com",
+  // TODO: placeholder phone and email. Replace all three before going live.
+  phoneDisplay: "+91 00000 00000",
+  phoneHref: "tel:+910000000000",
+  email: "contact@example.com",
   /** Street, area and PIN code. While this is empty the page shows only the city. */
   streetAddress: "",
   postalCode: "",
@@ -14,7 +15,7 @@ export const SITE = {
 /** Address line on the page: the full address once the street is filled in, the city until then. */
 export const ADDRESS = (SITE.streetAddress as string) ? `${SITE.streetAddress}, ${`${SITE.city} ${SITE.postalCode}`.trim()}` : SITE.city
 
-/** Phone and email links stay hidden until the placeholders above are replaced. */
+/** While the phone and email above are placeholders, the page shows them but search engines are not given them. */
 export const CONTACT_READY = !(SITE.email as string).endsWith("@example.com") && !(SITE.phoneHref as string).endsWith("0000000000")
 
 export const NAV_ITEMS = [

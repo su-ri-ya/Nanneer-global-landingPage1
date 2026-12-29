@@ -3,7 +3,7 @@
 import { ChevronDown } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { send, value } from "@/lib/send"
-import { ADDRESS, BUILDINGS, CONTACT_READY, LEAD_EVENT, PLANTS, SITE, type Lead } from "@/lib/site"
+import { ADDRESS, BUILDINGS, LEAD_EVENT, PLANTS, SITE, type Lead } from "@/lib/site"
 
 const SITES = [...BUILDINGS, "Factory / Industrial Unit"]
 
@@ -45,12 +45,8 @@ export function Contact() {
         <h2 id="contact-title" className="title"><span>Talk to an engineer</span> <span>about your plant.</span></h2>
       </div>
       <address className="reach">
-        {CONTACT_READY && (
-          <>
-            <p><span>Phone</span><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></p>
-            <p><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-          </>
-        )}
+        <p><span>Phone</span><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></p>
+        <p><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         <p><span>Headquarters</span>{ADDRESS}</p>
       </address>
       <div className="contact-form">
