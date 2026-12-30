@@ -8,13 +8,17 @@ const NO_CHIP = /swiftshader|basic render|warp|llvmpipe|softpipe|software/i
 /** First pictures of the live drawing for each kind of screen, made with tools/film/stills.mjs. Framed like the drawing, so nothing moves when it takes over. */
 const FIRST = [["(min-aspect-ratio: 21/10)", "wide"], ["(min-aspect-ratio: 39/20)", "desk"], ["(min-aspect-ratio: 8/5)", "laptop"], ["(min-aspect-ratio: 1/1)", "square"], ["(min-aspect-ratio: 13/20)", "tablet"]]
 
-/** One full-screen simulation. Its first picture shows until the drawing is ready. Where the browser has no graphics chip to draw with, or the chip is far too slow, a recorded film of the same scene plays instead, over the film's own first picture. It runs only while it is on screen, lowers its own resolution on slow devices, and shows one still picture to people who ask for less motion. */
+/** Runs while the page arrives, before anything shows: where the film will play, the live drawing's first picture stays hidden, because the film is framed differently. */
+const ASK = `(function(){var c=document.createElement("canvas"),g=c.getContext("webgl2",{failIfMajorPerformanceCaveat:true}),x=g&&g.getExtension("WEBGL_debug_renderer_info");if(!g||/${NO_CHIP.source}/i.test(String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))))document.documentElement.dataset.film="";x=g&&g.getExtension("WEBGL_lose_context");x&&x.loseContext()})()`
+
+/** One full-screen simulation. Its first picture is part of the page itself and shows until the drawing is ready. Where the browser has no graphics chip to draw with, or the chip is far too slow, a recorded film of the same scene plays instead, over the film's own first picture. It runs only while it is on screen, lowers its own resolution on slow devices, and shows one still picture to people who ask for less motion. */
 export function Live({ shader, picture }: { shader: string; picture: string }) {
   const ref = useRef<HTMLCanvasElement>(null), first = useRef<HTMLImageElement>(null)
   const [kind, setKind] = useState<"" | "live" | "film">("") // unknown until the browser has been asked
 
   useEffect(() => {
     if (kind) return
+    if ("film" in document.documentElement.dataset) return setKind("film")
     const gl = ref.current!.getContext("webgl2", { alpha: false, antialias: false, failIfMajorPerformanceCaveat: true, powerPreference: "high-performance" })
     const chip = gl?.getExtension("WEBGL_debug_renderer_info")
     setKind(!gl || NO_CHIP.test(String(gl.getParameter(chip ? chip.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) ? "film" : "live")
@@ -53,13 +57,12 @@ export function Live({ shader, picture }: { shader: string; picture: string }) {
     return () => { gone = true; c.removeEventListener("webglcontextlost", lost); window.clearTimeout(wait); stop(); if (program) gl.deleteProgram(program) }
   }, [shader, picture, kind])
 
-  const still = <picture className="live-first film-first"><source media="(orientation: portrait)" srcSet={`${picture}-tall.webp`} /><img src={`${picture}-wide.webp`} alt="" fetchPriority="high" decoding="async" /></picture>
-  if (kind === "film") return <>{still}<Recording src={picture} /></>
+  if (kind === "film") return <><picture className="live-first film-first"><source media="(orientation: portrait)" srcSet={`${picture}-tall.webp`} /><img src={`${picture}-wide.webp`} alt="" fetchPriority="high" decoding="async" /></picture><Recording src={picture} /></>
   return (
     <>
-      {kind === "live" && <picture className="live-first">{FIRST.map(([media, name]) => <source key={name} media={media} srcSet={`/films/first-${name}.webp`} />)}<img ref={first} src="/films/first-phone.webp" alt="" fetchPriority="high" decoding="async" /></picture>}
+      <script dangerouslySetInnerHTML={{ __html: ASK }} />
+      <picture className="live-first">{FIRST.map(([media, name]) => <source key={name} media={media} srcSet={`/films/first-${name}.webp`} />)}<img ref={first} src="/films/first-phone.webp" alt="" fetchPriority="high" decoding="async" /></picture>
       <canvas ref={ref} aria-hidden className="live" />
-      <noscript>{still}</noscript>
     </>
   )
 }

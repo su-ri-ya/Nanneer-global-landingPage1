@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Hanken_Grotesk } from "next/font/google"
 import localFont from "next/font/local"
+import { SERVICES } from "@/lib/services"
 import { CONTACT_READY, SITE } from "@/lib/site"
 import "./globals.css"
 
@@ -14,35 +15,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+/** The blue line and the grey text in search results: at most about 60 and 155 letters are shown. */
+const TITLE = "STP, ETP & WTP Operation & Maintenance in Chennai | Nanneer"
+const DESCRIPTION = "24×7 operation and maintenance of sewage, effluent and water treatment plants in Chennai and Tamil Nadu, with trained operators and monthly reports."
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://nanneerconsultancy.com"),
   title: {
-    default: "Nanneer Consultancy | STP, ETP & WTP Operations & Maintenance",
+    default: TITLE,
     template: "%s | Nanneer Consultancy",
   },
-  description:
-    "24×7 operations and maintenance for sewage, effluent and water treatment plants in Chennai and Tamil Nadu. Water recovery, preventive maintenance and documented monthly reports.",
-  keywords: [
-    "Nanneer Consultancy",
-    "STP operations and maintenance",
-    "commercial sewage treatment plant",
-    "ETP operations and maintenance",
-    "effluent treatment plant Chennai",
-    "WTP operations and maintenance",
-    "water treatment plant Chennai",
-    "STP plant operation Chennai",
-    "STP maintenance Tamil Nadu",
-    "MBBR sewage treatment plant",
-    "sewage treatment plant AMC",
-    "commercial water recycling",
-    "tertiary filtration sand carbon",
-    "STP water audit consultancy",
-    "zero liquid discharge solutions",
-    "TNPCB STP compliance",
-    "SCADA STP monitoring",
-    "commercial wastewater management",
-    "STP operation contractor Chennai"
-  ],
+  description: DESCRIPTION,
   authors: [{ name: "Nanneer Consultancy", url: "https://nanneerconsultancy.com" }],
   creator: "Nanneer Consultancy",
   publisher: "Nanneer Consultancy",
@@ -50,7 +33,7 @@ export const metadata: Metadata = {
     canonical: "https://nanneerconsultancy.com",
   },
   openGraph: {
-    title: "Nanneer Consultancy | STP, ETP & WTP Operations & Maintenance",
+    title: TITLE,
     description:
       "Your plant is running. But is it delivering? 24×7 operations, water recovery, and monthly performance reporting with absolute accountability.",
     url: "https://nanneerconsultancy.com",
@@ -68,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nanneer Consultancy | STP, ETP & WTP Operations & Maintenance",
+    title: TITLE,
     description:
       "Complete 24×7 STP, ETP and WTP operations, water recovery, and monthly performance reporting with absolute accountability.",
     images: ["/og-image.jpg"],
@@ -96,70 +79,31 @@ export const metadata: Metadata = {
     : undefined,
 }
 
+/** What search engines are told about the business. Only what the page itself says. */
 const organizationSchema = {
   "@type": ["Organization", "ProfessionalService"],
   "@id": `${SITE.url}/#organization`,
-  name: "Nanneer Consultancy",
-  url: "https://nanneerconsultancy.com",
-  logo: "https://nanneerconsultancy.com/logo.png",
-  image: "https://nanneerconsultancy.com/og-image.jpg",
-  description:
-    "Premier environmental and sewage treatment plant (STP) operations & maintenance consultancy for commercial buildings, tech parks, hospitals, and residential townships across Tamil Nadu and India.",
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/logo.png`,
+  image: `${SITE.url}/og-image.jpg`,
+  description: DESCRIPTION,
   address: {
     "@type": "PostalAddress",
     ...((SITE.streetAddress as string) && { streetAddress: SITE.streetAddress, postalCode: SITE.postalCode || undefined }),
-    addressLocality: "Chennai",
+    addressLocality: SITE.city,
     addressRegion: "Tamil Nadu",
     addressCountry: "IN",
   },
   ...(CONTACT_READY && { telephone: SITE.phoneHref.replace("tel:", ""), email: SITE.email }),
-  areaServed: [
-    {
-      "@type": "State",
-      name: "Tamil Nadu",
-    },
-    {
-      "@type": "Country",
-      name: "India",
-    },
-  ],
+  areaServed: [{ "@type": "City", name: SITE.city }, { "@type": "State", name: "Tamil Nadu" }],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "STP Operation & Water Treatment Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Effluent Treatment Plant (ETP) Operations & Maintenance", description: "Equalisation, chemical dosing, biological treatment, sludge handling and discharge records." },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: "Water Treatment Plant (WTP) Operations & Maintenance", description: "Filtration, softening, reverse osmosis and disinfection, with outlet water quality records." },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "24×7 STP, ETP & WTP Operations & Maintenance",
-          description: "End-to-end operational management of MBBR, SBR, and ASP wastewater treatment plants.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Water Audit & Recovery Optimization",
-          description: "Tertiary media filtration (PSF/ACF/Softener) calibration to maximize treated water reuse for flushing and landscaping.",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Pollution Control Board (PCB) Compliance & Lab Testing",
-          description: "Rigorous water quality testing, monthly parameter accountability, and statutory compliance reporting.",
-        },
-      },
-    ],
+    name: "Treatment plant operation and maintenance",
+    itemListElement: SERVICES.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: `${s.name} plant (${s.short}) operation and maintenance`, serviceType: `${s.short} operation and maintenance`, description: s.solution.text, url: `${SITE.url}/#${s.id}`, provider: { "@id": `${SITE.url}/#organization` } },
+    })),
   },
 }
 
@@ -184,7 +128,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en-IN" className={`${hanken.variable} ${archivo.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${hanken.variable} ${archivo.variable}`}>
       <head>
         <script
           type="application/ld+json"

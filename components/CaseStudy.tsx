@@ -38,7 +38,7 @@ export function CaseStudy() {
         <div className="mt-4 grid flex-1 lg:mt-[clamp(1rem,4svh,2.5rem)]">
           {CASES.map((c, i) => (
             <div key={c.plant} role="tabpanel" id={`case-${c.plant}-panel`} aria-labelledby={`case-${c.plant}`} className={`col-start-1 row-start-1 flex flex-col justify-between gap-6 ${i === open ? "" : "invisible"}`}>
-              <h2 className="title text-[clamp(1.5rem,min(3.5vw,7svh),4.2rem)] lg:max-w-[46%]">{c.title.split(/(?<=\.) /).map((s) => <span key={s} className="block">{s}</span>)}</h2>
+              <h2 className="title text-[clamp(1.5rem,min(3.5vw,7svh),4.2rem)] lg:max-w-[46%]">{c.title.split(/(?<=\.) /).map((s) => <span key={s} className="block">{s}{" "}</span>)}</h2>
               <div>
                 <dl className="grid gap-x-[clamp(1.5rem,3vw,3.5rem)] gap-y-4 lg:grid-cols-3">
                   {c.rows.map(([name, text], r) => <div key={name} className={`border-t-2 pt-3 ${r === 2 ? "border-clear" : "border-white/30"}`}><dt className={`text-lg font-bold ${r === 2 ? "text-clear" : ""}`}>{name}</dt><dd className="mt-1 leading-snug">{text}</dd></div>)}

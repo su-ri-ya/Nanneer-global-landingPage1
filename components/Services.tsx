@@ -10,6 +10,7 @@ import { ServiceDetails } from "./ServiceDetails"
 export function Services() {
   const [open, setOpen] = useState(0)
   const [word, setWord] = useState([0, 0, 0])
+  const [seen, setSeen] = useState(false) // the photos behind the first one wait until the section comes into view
   const pause = useRef<number>()
   const section = useRef<HTMLElement>(null)
   const picked = useRef<{ x: number; y: number } | null>(null)
@@ -24,6 +25,12 @@ export function Services() {
     pause.current = window.setTimeout(() => { pause.current = undefined; setOpen(i) }, 70)
   }
   const leave = () => { window.clearTimeout(pause.current); pause.current = undefined }
+
+  useEffect(() => {
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); near.disconnect() } }, { rootMargin: "0px 0px -80px" })
+    near.observe(section.current!)
+    return () => near.disconnect()
+  }, [])
 
   useEffect(() => {
     // Links to #stp, #etp and #wtp open that panel and show the whole section, not just the panel's name.
@@ -53,14 +60,14 @@ export function Services() {
 
   return (
     <section ref={section} id="services" aria-labelledby="services-title" className="plants on-dark">
-      <h2 id="services-title" className="sr-only">Our services</h2>
+      <h2 id="services-title" className="sr-only">STP, ETP and WTP operation and maintenance</h2>
       {SERVICES.map((s, i) => (
         <article key={s.id} onPointerEnter={point(i)} onPointerMove={point(i)} onPointerLeave={leave} className="plant" data-open={open === i || undefined}>
-          {s.problems.map((p, k) => (open === i || k === word[i]) && (
+          {s.problems.map((p, k) => ((seen && open === i) || k === word[i]) && (
             // eslint-disable-next-line @next/next/no-img-element
-            <picture key={p.problem}><source media="(max-width: 47.99rem)" srcSet={`/images/services/${s.id}-${p.photo}-phone.webp`} /><img src={`/images/services/${s.id}-${p.photo}.webp`} style={p.focus ? { objectPosition: p.focus } : undefined} alt="" loading="lazy" decoding="async" data-on={k === word[i] || undefined} /></picture>
+            <picture key={p.problem}><source media="(max-width: 47.99rem)" srcSet={`/images/services/${s.id}-${p.photo}-phone.webp`} /><img loading="lazy" src={`/images/services/${s.id}-${p.photo}.webp`} style={p.focus ? { objectPosition: p.focus } : undefined} alt="" decoding="async" data-on={k === word[i] || undefined} /></picture>
           ))}
-          <h3><button id={s.id} type="button" aria-expanded={open === i} aria-controls={`${s.id}-panel`} onClick={() => setOpen(i)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setOpen(i) }} className="plant-name"><span className="title">{s.short}</span><span className="plant-kind">{s.name}</span><Plus aria-hidden size={30} className="plant-plus" /></button></h3>
+          <h3><button id={s.id} type="button" aria-expanded={open === i} aria-controls={`${s.id}-panel`} onClick={() => setOpen(i)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setOpen(i) }} className="plant-name"><span className="title">{s.short}</span>{" "}<span className="plant-kind">{s.name}</span><Plus aria-hidden size={30} className="plant-plus" /></button></h3>
           <div id={`${s.id}-panel`} hidden={open !== i} className="plant-body">
             <div className="plant-more">
               <p className="plant-say"><strong>{s.problems[word[i]].why}</strong><span><Check aria-hidden size={22} strokeWidth={3} />{s.problems[word[i]].answer}</span></p>
