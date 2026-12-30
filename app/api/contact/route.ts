@@ -82,7 +82,7 @@ export async function POST(req: Request) {
     const subject =
       type === "report"
         ? `[${service} Report Request] New Inquiry from ${rawName || rawEmail}`
-        : `[Technical ${service === "More than one" ? "Multi-plant" : service} Assessment] New Inquiry for ${rawBuildingType || "Commercial Facility"}`
+        : `[Technical ${service === "More than one" ? "Multi-plant" : service} Assessment] New Inquiry ${rawBuildingType ? `for ${rawBuildingType}` : `from ${rawName || rawEmail}`}`
 
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
