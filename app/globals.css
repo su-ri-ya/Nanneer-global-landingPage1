@@ -41,7 +41,7 @@
 .skip { position: fixed; left: 1rem; top: -6rem; z-index: 100; background: var(--color-brand); color: #fff; padding: 0.75rem 1rem; font-weight: 650; }
 .skip:focus { top: 1rem; }
 
-/* ---------- Our approach and FAQ are as tall as their content; Performance and Case studies fill one screen ---------- */
+/* ---------- FAQ is as tall as its content; Our approach, Performance and Case studies fill one screen ---------- */
 :root { --foot: 4.5rem; --pad: clamp(3.25rem, 9.5svh, 6.5rem); }
 @layer components { .screen { padding-block: var(--pad); } }
 .one-screen { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 4rem); padding-block: clamp(1.1rem, 4.6svh, 3.75rem); }
