@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero"
 import { Navbar } from "@/components/Navbar"
 import { Performance } from "@/components/Performance"
 import { ReportDialog } from "@/components/ReportDialog"
+import { Reveal } from "@/components/Reveal"
 import { Services } from "@/components/Services"
 
 export default function HomePage() {
@@ -25,6 +26,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <ReportDialog />
+      <Reveal />
     </>
   )
 }
