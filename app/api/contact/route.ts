@@ -33,8 +33,32 @@ function escapeHtml(value: string) {
 
 const singleLine = (value: string) => value.replace(/[\r\n]+/g, " ")
 
+/** Stops one visitor, or a flood of them, from filling the inbox: 5 requests per visitor and 60 in total every 10 minutes. */
+const WINDOW = 10 * 60_000
+const recent = new Map<string, number[]>()
+
+function tooMany(req: Request) {
+  const now = Date.now()
+  const who = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown"
+  let total = 0
+  recent.forEach((times, key) => {
+    const kept = times.filter((t) => now - t < WINDOW)
+    if (kept.length) recent.set(key, kept)
+    else recent.delete(key)
+    total += kept.length
+  })
+  const mine = recent.get(who) ?? []
+  if (mine.length >= 5 || total >= 60) return true
+  recent.set(who, [...mine, now])
+  return false
+}
+
 export async function POST(req: Request) {
   try {
+    if (Number(req.headers.get("content-length")) > 20_000) {
+      return NextResponse.json({ success: false, error: "Your message is too long." }, { status: 413 })
+    }
+
     const body = (await req.json().catch(() => null)) as Partial<ContactRequestBody> | null
     if (!body || typeof body !== "object") {
       return NextResponse.json({ success: false, error: "Invalid request." }, { status: 400 })
@@ -66,6 +90,13 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { success: false, error: "A valid email address is required." },
         { status: 400 }
+      )
+    }
+
+    if (tooMany(req)) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please try again in 10 minutes, or call us." },
+        { status: 429, headers: { "Retry-After": "600" } }
       )
     }
 

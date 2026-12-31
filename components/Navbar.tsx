@@ -21,7 +21,7 @@ export function Navbar() {
   }, [])
 
   const link = (n: (typeof NAV_ITEMS)[number]) => <a href={n.href} aria-current={current === n.id ? "location" : undefined} className="block border-b-[3px] border-transparent py-2 font-semibold transition-colors hover:border-ink aria-[current]:border-brand">{n.label}</a>
-  const logo = <Image src="/logo.png" alt="Nanneer Consultancy" width={513} height={162} priority className="h-9 w-auto mix-blend-multiply sm:h-11" />
+  const logo = <Image src="/images/logo.webp" alt="Nanneer Consultancy" width={513} height={162} priority className="h-9 w-auto mix-blend-multiply sm:h-11" />
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-paper">
       <div className="shell flex h-16 items-center justify-between gap-4 whitespace-nowrap lg:gap-6">

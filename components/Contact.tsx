@@ -95,7 +95,7 @@ export function Contact() {
       </div>
       <picture className="contact-view">
         <source media="(max-width: 47.99rem)" srcSet="/images/services/etp-2-phone.webp" />
-        <img src="/images/services/etp-2.webp" alt="" loading="lazy" decoding="async" />
+        <img src="/images/services/etp-2.webp" alt="Blue water pumps at a treatment plant" loading="lazy" decoding="async" />
       </picture>
     </section>
   )
